@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#07131f" />
     <title>stickman的信息学体验馆</title>
-    <meta name="description" content="从熟悉的 AI 聊起，认识信息学与信息学奥林匹克竞赛，亲手体验牛顿迭代与克鲁斯卡尔算法。" />
+    <meta name="description" content="认识信息学和信奥竞赛，动手试试怎样给校园铺设总长度最短的网线。" />
     <link rel="icon" type="image/svg+xml" href="assets/stickman-logo.svg" />
     <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="narrative.css" />
+    <link rel="stylesheet" href="narrative.css?v=promo-20261212" />
   </head>
   <body>
     <div class="app-shell">
@@ -20,7 +20,7 @@
             <h1>stickman的信息学体验馆</h1>
           </div>
         </div>
-        <div class="topbar-tools"><div class="offline-badge">AI 时代的少年探索课</div><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">动态效果：开</button></div>
+        <div class="topbar-tools"><div class="offline-badge">信息学兴趣课</div><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">动态效果：开</button></div>
       </header>
 
       <main class="mainline" aria-label="stickman的信息学体验馆主线">
@@ -29,59 +29,58 @@
           <div class="hero-orbit hero-orbit-one" aria-hidden="true"></div>
           <div class="hero-grid-glow" aria-hidden="true"></div>
           <div class="hero-copy">
-            <p class="hero-kicker">从你熟悉的 AI 聊起</p>
-            <div class="ai-names" aria-label="熟悉的 AI 工具"><span>ChatGPT <small>OpenAI</small></span><span>DeepSeek</span><span>豆包</span></div>
+            <p class="hero-kicker">从一道校园题开始</p>
             <div class="hero-signal" aria-label="用程序解决问题的过程">
               <span>一个问题</span><i aria-hidden="true"></i><span>一套方法</span><i aria-hidden="true"></i><span>程序求解</span>
             </div>
-            <h2>你用过 AI 吗？<br /><span>我们从一道题聊起。</span></h2>
-            <p class="hero-lead">解释一道题、整理一份数据、写一段程序，再给出一个方案。<br />先看看 AI 能帮我们做什么，再亲手试试计算机是怎么解题的。</p>
+            <h2>给校园铺网线，<br /><span>怎样铺最省？</span></h2>
+            <p class="hero-lead">每栋楼都要接入网络，网线的总长度能不能再短一点？先自己选，再看看程序怎么选。</p>
             <div class="hero-actions">
-              <button class="hero-button primary" id="ai-next" type="button">看看下一项 <span>→</span></button>
-              <a class="hero-button ghost" href="#algorithm-lab">直接进入实验 <span>↗</span></a>
+              <button class="hero-button primary" id="case-next" type="button">看看下一项 <span>→</span></button>
+              <a class="hero-button ghost" href="#demo-dfs">试试校园布线 <span>↗</span></a>
             </div>
             <div class="hero-proof" aria-label="学习路径">
-              <div><strong>01</strong><span>感受 AI</span></div>
+              <div><strong>01</strong><span>读懂题目</span></div>
               <i></i>
               <div><strong>02</strong><span>发现方法</span></div>
               <i></i>
               <div><strong>03</strong><span>亲手挑战</span></div>
             </div>
           </div>
-          <div class="hero-console mission-console" aria-label="AI 课堂示例">
-            <div class="console-top"><b>校园助手 / 四个例子</b><em>预设示例 · 非实时回答</em></div>
-            <div class="mission-tabs" role="tablist" aria-label="任务等级">
-              <button id="ai-tab-0" role="tab" aria-selected="true" aria-controls="ai-task-panel" class="is-active" data-ai-step="0">01 解释</button>
-              <button id="ai-tab-1" role="tab" aria-selected="false" aria-controls="ai-task-panel" data-ai-step="1" tabindex="-1">02 任务</button>
-              <button id="ai-tab-2" role="tab" aria-selected="false" aria-controls="ai-task-panel" data-ai-step="2" tabindex="-1">03 程序</button>
-              <button id="ai-tab-3" role="tab" aria-selected="false" aria-controls="ai-task-panel" data-ai-step="3" tabindex="-1">04 方案</button>
+          <div class="hero-console mission-console" aria-label="校园布线例题">
+            <div class="console-top"><b>校园布线例题</b><em>从题目到程序</em></div>
+            <div class="mission-tabs" role="tablist" aria-label="解题步骤">
+              <button id="case-tab-0" role="tab" aria-selected="true" aria-controls="case-task-panel" class="is-active" data-case-step="0">01 读题</button>
+              <button id="case-tab-1" role="tab" aria-selected="false" aria-controls="case-task-panel" data-case-step="1" tabindex="-1">02 数据</button>
+              <button id="case-tab-2" role="tab" aria-selected="false" aria-controls="case-task-panel" data-case-step="2" tabindex="-1">03 程序</button>
+              <button id="case-tab-3" role="tab" aria-selected="false" aria-controls="case-task-panel" data-case-step="3" tabindex="-1">04 比方案</button>
             </div>
-            <div id="ai-task-panel" class="mission-body" role="tabpanel" aria-labelledby="ai-tab-0">
-              <p class="mission-level" id="ai-level">第 1 项 / 解释一道题</p>
-              <h3 id="ai-prompt">面积是 13 的正方形，边长怎么求？</h3>
-              <div class="mission-result" id="ai-result"><div class="sqrt-preview"><span>√13</span><strong>3.60555…</strong><p>3² &lt; 13 &lt; 4²<br />它怎样继续算出小数位？</p></div></div>
-              <p class="mission-question" id="ai-question">边长在 3 和 4 之间。更准确的值怎么算？待会儿一起试试。</p>
+            <div id="case-task-panel" class="mission-body" role="tabpanel" aria-labelledby="case-tab-0">
+              <p class="mission-level" id="case-level">第 1 步 / 读题</p>
+              <h3 id="case-question">校园里的楼都要联网，网线怎么铺？</h3>
+              <div class="mission-result" id="case-result"><div class="mission-challenge"><span>两条要求</span><strong>每栋楼都要连通<br />网线总长度尽量短</strong></div></div>
+              <p class="mission-question" id="case-note">不要求每两栋楼直接相连。只要能沿着网线互相到达，就算连通。</p>
             </div>
-            <div class="mission-footer"><span id="ai-progress">示例 1 / 4</span><a href="#what-is-informatics">什么是信息学？ ↓</a></div>
+            <div class="mission-footer"><span id="case-progress">第 1 步 / 共 4 步</span><a href="#what-is-informatics">什么是信息学？ ↓</a></div>
           </div>
         </section>
 
         <nav class="story-nav" aria-label="主线导航">
-          <a href="#mainline-hero">AI 开场</a>
+          <a href="#mainline-hero">校园例题</a>
           <a href="#what-is-informatics">计算的基础</a>
           <a href="#what-is-contest">认识信奥</a>
           <a href="#growth-path">成长路线</a>
           <a href="#real-achievements">成果与机会</a>
           <a href="#learning-map">学什么</a>
           <a href="#algorithm-lab">算法实验</a>
-          <a href="#video">压轴视频</a>
+          <a href="#video">课件视频</a>
         </nav>
 
         <section class="story-section intro-section reveal" id="what-is-informatics">
           <div class="section-intro">
-            <p class="hero-kicker">01 / 信息学与 AI</p>
+            <p class="hero-kicker">01 / 认识信息学</p>
             <h2>什么是信息学？</h2>
-            <p>现代 AI 离不开计算机科学、数学与机器学习。信息学研究怎样表示和处理信息，用计算解决问题。今天，我们从两个能动手尝试的算法开始认识它。</p>
+            <p>信息学研究怎样表示和处理信息。以校园布线为例：把楼画成点，把网线画成线，再把选线的方法写成程序。</p>
           </div>
           <div class="computation-flow" aria-label="现实问题转化为计算问题">
             <div><span>现实任务</span><strong>连接校园建筑</strong></div><i aria-hidden="true">→</i>
@@ -95,7 +94,6 @@
             <article class="concept-card"><span class="concept-index">C</span><h3>程序</h3><p>把方法写成代码，交给计算机运行，再检查它是否满足要求。</p><div class="concept-line"></div></article>
           </div>
           <p class="story-bridge">你也想设计一个方法，让计算机按照你的思路解决问题吗？</p>
-          <details class="teacher-note"><summary>教师讲解：信息学与 AI 的联系</summary><p>大模型利用训练得到的模型生成回答，并非每句话都由人手写规则推演。信奥训练基础算法、程序实现和计算思维，与 AI 的计算基础相联系。今天的牛顿迭代与最小生成树是经典算法体验，不是大模型内部机制的复刻。</p></details>
         </section>
 
         <section class="story-section contest-section reveal" id="what-is-contest">
@@ -129,7 +127,7 @@
           <div class="section-intro"><p class="hero-kicker">03 / 发展与重视</p><h2>为什么重视青少年的信息学学习？</h2><p>从普及计算机，到培养科学素养和创新能力，信息学教育的发展有一段值得了解的历史。</p></div>
           <div class="support-history">
             <article><span class="history-year">1984</span><div><h3>“计算机的普及要从娃娃抓起”</h3><p>邓小平提出这句话。同年，中国计算机学会创办全国青少年程序设计竞赛，后来发展为 NOI。</p></div></article>
-            <article><span class="history-year">2024<br /><small>—2035</small></span><div><h3>科学教育与创新能力培养</h3><p>《教育强国建设规划纲要》部署科学素养培育“沃土计划”，并提出促进人工智能助力教育变革。</p></div></article>
+            <article><span class="history-year">2024<br /><small>—2035</small></span><div><h3>科学教育与创新能力培养</h3><p>《教育强国建设规划纲要》部署科学素养培育“沃土计划”。</p></div></article>
             <article><span class="history-year">CCF</span><div><h3>有组织、有规则的成长舞台</h3><p>中国计算机学会主办 NOI 系列活动。学习、能力检验与选拔，让学生能够逐步挑战更高目标。</p></div></article>
           </div>
           <p class="source-line"><a href="https://www.noi.cn/gynoi/jj/" target="_blank" rel="noopener">NOI 创办历史</a> · <a href="https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202501/t20250119_1176193.html?zbb=true" target="_blank" rel="noopener">教育强国建设规划纲要</a></p>
@@ -190,8 +188,8 @@
             <div class="learning-cards">
               <article><span class="level-tag">入门</span><h3>用 C++ 表达想法</h3><p>变量、输入输出、条件、循环、函数：把一步一步的思路写成程序。</p></article>
               <article><span class="level-tag">基础</span><h3>处理更大的信息</h3><p>数组、字符串、排序、模拟、复杂度：让程序不仅能做，还能做得快。</p></article>
-              <article class="highlight-card"><span class="level-tag">提高</span><h3>从结构中寻找答案</h3><p>图、搜索、贪心、动态规划：像侦探一样拆解关系，找到隐藏的最优方案。</p></article>
-              <article><span class="level-tag">能力收获</span><h3>六种可以迁移的思维</h3><p class="skill-list"><b>逻辑</b><b>抽象</b><b>建模</b><b>调试</b><b>优化</b><b>创造</b></p></article>
+              <article class="highlight-card"><span class="level-tag">提高</span><h3>从结构中寻找答案</h3><p>图、搜索、贪心、动态规划：用不同算法处理相互关联的数据，寻找符合条件的方案。</p></article>
+              <article><span class="level-tag">能力收获</span><h3>解题时会用到的能力</h3><p class="skill-list"><b>逻辑</b><b>抽象</b><b>建模</b><b>调试</b><b>优化</b><b>创造</b></p></article>
             </div>
           </div>
         </section>
@@ -199,144 +197,15 @@
         <section class="story-section lab-intro-section reveal" id="algorithm-lab">
           <div class="section-intro split-intro">
             <div><p class="hero-kicker">08 / 动手试一试</p><h2>先自己想一想，再看程序怎么做。</h2></div>
-            <p>√13 的小数位怎样算出来？校园的网线怎样铺最省？先用两三分钟推理，再看程序如何把每一步做得又快又清楚。</p>
+            <p>先选一组网线，看看能不能接通所有建筑。再和程序的方案比比，哪一组用的网线更短？</p>
           </div>
-          <div class="lab-launch-grid">
-            <a class="lab-launch-card" href="#demo-newton" data-jump-demo="newton"><span class="lab-number">01</span><div><h3>矩形变正方形</h3><p>牛顿迭代法 · 数值逼近</p></div><strong>进入实验 ↗</strong></a>
-            <a class="lab-launch-card" href="#demo-dfs" data-jump-demo="dfs"><span class="lab-number">02</span><div><h3>校园网络布线</h3><p>克鲁斯卡尔算法 · 最小生成树</p></div><strong>进入实验 ↗</strong></a>
+          <div class="lab-launch-grid lab-launch-single">
+            <a class="lab-launch-card" href="#demo-dfs"><span class="lab-number">01</span><div><h3>校园网络布线</h3><p>克鲁斯卡尔算法 · 最小生成树</p></div><strong>进入实验 ↗</strong></a>
           </div>
         </section>
       </main>
 
-      <nav class="demo-tabs" aria-label="演示选择">
-        <button class="demo-tab is-active" data-demo="newton">
-          <span class="tab-index">01</span>
-          <span><strong>矩形变正方形</strong></span>
-        </button>
-        <button class="demo-tab" data-demo="dfs">
-          <span class="tab-index">02</span>
-          <span><strong>校园网络布线</strong></span>
-        </button>
-      </nav>
-
-      <main id="demo-newton" class="demo-view is-active">
-        <section class="control-strip" aria-label="牛顿迭代案例">
-          <div class="strip-heading">
-            <span class="section-label">案例选择</span>
-            <span class="strip-note">同一个规则，解决五种面积</span>
-          </div>
-          <div id="newton-presets" class="preset-list"></div>
-        </section>
-
-        <div class="workspace-grid code-collapsed" id="newton-workspace">
-          <section class="stage-panel">
-            <div class="panel-heading">
-              <div>
-                <span class="section-label">几何实验台</span>
-                <h2>一个面积为 <span id="newton-area-heading">4</span> 的正方形，边长是多少？</h2>
-              </div>
-              <div class="heading-actions">
-                <button class="code-open" data-code-open="newton" aria-controls="newton-code-panel" aria-expanded="false"><span class="code-icon" aria-hidden="true">&lt;/&gt;</span>查看代码</button>
-                <button class="info-toggle" data-info-toggle="newton" aria-controls="newton-algorithm-info" aria-expanded="false">算法说明</button>
-                <span class="step-chip" id="newton-step-chip" aria-live="polite">准备开始</span>
-              </div>
-            </div>
-            <section class="algorithm-info is-hidden" id="newton-algorithm-info" aria-label="牛顿迭代法算法说明">
-              <div class="algorithm-info-heading">
-                <div><span class="section-label">算法说明</span><h3>牛顿迭代法 Newton's Method</h3></div>
-                <span class="algorithm-badge">数值逼近</span>
-              </div>
-              <div class="algorithm-info-grid">
-                <article><h4>基本思想</h4><p>先给出一个猜测，再根据当前结果修正猜测。求平方根时，把面积为 N 的矩形两条边取平均，让它逐渐接近正方形。</p></article>
-                <article><h4>基本执行逻辑</h4><p>① 猜测 x；② 计算另一条边 N / x；③ 更新 x = (x + N / x) / 2；④ 重复，直到两条边足够接近。</p></article>
-                <article><h4>应用方向</h4><p>求平方根、解方程、工程计算、物理模拟和其他需要快速得到近似数值的问题。</p></article>
-              </div>
-            </section>
-            <div class="newton-stage" id="newton-stage">
-              <svg class="newton-svg" viewBox="0 0 760 400" role="img" aria-label="矩形逐渐变成正方形的动画">
-                <defs>
-                  <pattern id="grid-pattern" width="28" height="28" patternUnits="userSpaceOnUse">
-                    <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#d9ded9" stroke-width="1" />
-                  </pattern>
-                  <filter id="soft-shadow" x="-30%" y="-30%" width="160%" height="160%">
-                    <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1d2d35" flood-opacity="0.12" />
-                  </filter>
-                </defs>
-                <rect x="0" y="0" width="760" height="400" rx="12" fill="url(#grid-pattern)" opacity="0.55" />
-                <text x="78" y="48" class="svg-kicker">目标形状</text>
-                <text x="78" y="75" class="svg-title">正方形</text>
-                <rect id="target-square" x="84" y="132" width="154" height="154" rx="5" fill="#dff1e8" stroke="#238b70" stroke-width="3" stroke-dasharray="7 7" />
-                <text id="target-area-label" x="161" y="218" text-anchor="middle" class="svg-area-label">面积 4</text>
-                <text id="target-side-label" x="161" y="310" text-anchor="middle" class="svg-muted">理想边长：2</text>
-
-                <path d="M 280 208 H 326" class="svg-arrow-line" />
-                <path d="M 318 200 L 328 208 L 318 216" class="svg-arrow-head" />
-
-                <text x="370" y="48" class="svg-kicker">当前猜测形成的矩形</text>
-                <text id="newton-round-label" x="370" y="75" class="svg-title">初始猜想 x₀ = 1</text>
-                <g id="current-rectangle" filter="url(#soft-shadow)">
-                  <rect id="rectangle-shape" x="410" y="174" width="300" height="68" rx="6" fill="#f4c95d" stroke="#bd8f1f" stroke-width="3" />
-                  <text id="rectangle-area-label" x="560" y="211" text-anchor="middle" class="svg-area-label">面积保持为 4</text>
-                </g>
-                <text id="rectangle-long-label" x="560" y="156" text-anchor="middle" class="svg-measure">x = 4</text>
-                <text id="rectangle-short-label" x="742" y="125" text-anchor="end" class="svg-measure">N / x = 4</text>
-                <text x="370" y="348" class="svg-footnote">面积保持不变，两条边越来越接近。</text>
-              </svg>
-              <div class="step-explanation" id="newton-explanation" role="status" aria-live="polite">点击“下一步”，看看程序如何修正第一次猜测。</div>
-              <footer class="playback-bar" id="playback-bar">
-                <div class="playback-label"><span class="playback-pulse"></span><span id="playback-status" role="status" aria-live="polite">准备开始</span></div>
-                <div class="playback-controls">
-                  <button class="control-button secondary" id="previous-step" title="上一步">← 上一步</button>
-                  <button class="control-button primary" id="toggle-play" title="播放或暂停"><span id="play-icon">▶</span><span id="play-label">播放</span></button>
-                  <button class="control-button secondary" id="next-step" title="下一步">下一步 →</button>
-                  <button class="control-button ghost" id="reset-demo" title="重置当前演示">↺ 重置</button>
-                </div>
-                <div class="speed-control"><span>速度</span><input id="speed-range" type="range" min="100" max="1000" step="50" value="300" /><span id="speed-value">正常</span></div>
-              </footer>
-            </div>
-            <div class="metrics-row">
-              <div class="metric"><span>当前猜测 x</span><strong id="newton-x">4.000000</strong></div>
-              <div class="metric"><span>另一条边 N / x</span><strong id="newton-other">1.000000</strong></div>
-              <div class="metric"><span>两边差距</span><strong id="newton-gap">3.000000</strong></div>
-              <div class="metric metric-accent"><span>修正次数</span><strong id="newton-iteration">0</strong></div>
-            </div>
-          </section>
-
-          <aside class="code-panel is-hidden" id="newton-code-panel" aria-label="牛顿迭代代码">
-            <div class="panel-heading compact-heading">
-              <div>
-                <span class="section-label">C++ 程序</span>
-                <h2>程序正在执行</h2>
-              </div>
-              <div class="code-heading-actions">
-                <span class="language-tag">C++98</span>
-                <button class="code-close" data-code-close="newton" aria-label="收起牛顿迭代代码" title="收起代码">×</button>
-              </div>
-            </div>
-            <div class="code-tabs" role="tablist" aria-label="牛顿迭代代码版本">
-              <button class="code-tab is-active" data-code-tab-demo="newton" data-code-mode="core" role="tab" aria-selected="true">核心逻辑</button>
-              <button class="code-tab" data-code-tab-demo="newton" data-code-mode="full" role="tab" aria-selected="false">完整 C++</button>
-            </div>
-            <p class="code-note">代码可以编辑；当前编辑只改变展示，不会改变动画。</p>
-            <div class="code-actions">
-              <button class="code-action" data-code-toggle="newton">编辑代码</button>
-              <button class="code-action muted-action" data-code-reset="newton">恢复示例</button>
-            </div>
-            <div class="code-window" id="newton-code"></div>
-            <div class="state-card">
-              <div class="state-card-heading"><span>程序的想法</span><span class="state-symbol">?</span></div>
-              <p id="newton-thought">先给出一个猜测，再用矩形的另一条边来修正它。</p>
-            </div>
-            <div class="history-block">
-              <div class="history-heading"><span>猜测变化</span><span id="newton-result-label">等待开始</span></div>
-              <div class="history-track" id="newton-history"></div>
-            </div>
-          </aside>
-        </div>
-        <section class="experiment-recap" id="newton-recap"><div><p class="hero-kicker">回到主线 / 数值挑战回顾</p><h3>原来，小数位也能一步步逼近。</h3><p>每轮用 x 与 N / x 的平均值修正猜测。现在换一个问题：答案是一组边，怎样找出成本最低的连接方案？</p></div><a class="hero-button primary" href="#demo-dfs" data-jump-demo="dfs">继续校园布线挑战 →</a></section>
-      </main>
-
-      <main id="demo-dfs" class="demo-view">
+      <main id="demo-dfs" class="demo-view is-active">
         <section class="control-strip" aria-label="校园网络布线挑战选择">
           <div class="strip-heading">
             <span class="section-label">布线挑战</span>
@@ -352,7 +221,7 @@
             <div class="panel-heading">
               <div>
                 <span class="section-label">网络设计实验台</span>
-                <h2 id="maze-title">校园基础网络：怎样用最少网线接入所有建筑？</h2>
+                <h2 id="maze-title">校园基础网络：怎样让所有建筑连通，且网线总长度最短？</h2>
               </div>
               <div class="heading-actions">
                 <button class="code-open" data-code-open="dfs" aria-controls="dfs-code-panel" aria-expanded="false"><span class="code-icon" aria-hidden="true">&lt;/&gt;</span>查看代码</button>
@@ -376,6 +245,16 @@
               <div class="delivery-board-wrap">
                 <svg id="delivery-board" class="delivery-map" viewBox="0 0 900 640" role="img" aria-label="校园候选网线图"></svg>
               </div>
+              <footer class="playback-bar" id="playback-bar">
+                <div class="playback-label"><span class="playback-pulse"></span><span id="playback-status" role="status" aria-live="polite">准备开始</span></div>
+                <div class="playback-controls">
+                  <button class="control-button secondary" id="previous-step" title="上一步">← 上一步</button>
+                  <button class="control-button primary" id="toggle-play" title="播放或暂停"><span id="play-icon">▶</span><span id="play-label">播放</span></button>
+                  <button class="control-button secondary" id="next-step" title="下一步">下一步 →</button>
+                  <button class="control-button ghost" id="reset-demo" title="重置当前演示">↺ 重置</button>
+                </div>
+                <div class="speed-control"><span>速度</span><input id="speed-range" type="range" min="100" max="1000" step="50" value="300" /><span id="speed-value">正常</span></div>
+              </footer>
               <div class="maze-legend delivery-legend">
                 <span><i class="legend-swatch start-swatch"></i>网络中心</span>
                 <span><i class="legend-swatch road-swatch"></i>候选网线</span>
@@ -385,12 +264,12 @@
                 <span><i class="legend-swatch path-swatch"></i><span id="path-legend-label">最小生成树</span></span>
               </div>
               <div class="delivery-decision" aria-live="polite">
-                <div><span class="section-label">本轮程序选择</span><strong id="delivery-decision">先点击你想铺设的网线</strong></div>
+                <div><span class="section-label">这一步</span><strong id="delivery-decision">先点击你想铺设的网线</strong></div>
                 <div><span class="section-label">为什么</span><p id="delivery-reason">目标是让所有建筑连通，同时让网线总长度最短。</p></div>
               </div>
               <div class="route-toolbar">
                 <div>
-                  <span class="section-label">先做一个预测</span>
+                  <span class="section-label">先选网线</span>
                   <strong id="route-phase-label">请点击 5 条你认为应该铺设的网线</strong>
                 </div>
                 <div class="route-actions">
@@ -444,14 +323,14 @@
               <div class="stack-list" id="dfs-stack"></div>
             </div>
             <div class="state-card maze-thought-card">
-              <div class="state-card-heading"><span>程序的想法</span><span class="state-symbol">!</span></div>
+              <div class="state-card-heading"><span>步骤说明</span><span class="state-symbol">!</span></div>
               <p id="dfs-thought">先点击几条你认为应该铺设的网线，再看看程序如何避免形成环。</p>
             </div>
           </aside>
         </div>
       </main>
 
-      <section class="story-section lab-recap reveal" id="lab-recap"><div class="section-intro"><p class="hero-kicker">09 / 实验回顾</p><h2>两个算法，有什么共同点？</h2><p>一个不断修正数值，一个按规则选择网线。它们都有明确的步骤，每一步都能说清楚为什么这样做。</p></div><div class="recap-line"><span>提出任务</span><span>表示信息</span><span>设计步骤</span><span>运行检查</span></div><p class="story-bridge">接下来学习信息学，就是学习更多解题方法，再把它们写成能运行的程序。</p><a class="hero-button primary" href="#video">最后，看课件视频 ↓</a></section>
+      <section class="story-section lab-recap reveal" id="lab-recap"><div class="section-intro"><p class="hero-kicker">09 / 实验回顾</p><h2>为什么有些短网线也要跳过？</h2><p>如果两栋楼已经能通过其他网线互相到达，再接一条线只会形成环、增加长度。克鲁斯卡尔算法会跳过这条线。</p></div><div class="recap-line"><span>提出任务</span><span>表示信息</span><span>设计步骤</span><span>运行检查</span></div><p class="story-bridge">接下来学习信息学，就是学习更多解题方法，再把它们写成能运行的程序。</p><a class="hero-button primary" href="#video">最后，看课件视频 ↓</a></section>
 
       <section class="video-section reveal" id="video" aria-label="课件视频">
         <div class="video-copy">
@@ -472,7 +351,7 @@
       <footer class="site-footer"><span>stickman的信息学体验馆 / 少年探索课</span><span>竞赛与招生实例核对至 2026 年 9 月 · 具体规则以官方当年文件为准</span><a href="#mainline-top">回到开头 ↑</a></footer>
     </div>
     <a class="return-mainline" id="return-mainline" href="#mainline-top" aria-label="回到主线开头">↟ <span>回到主线开头</span></a>
-    <script src="app.js"></script>
-    <script src="story.js"></script>
+    <script src="app.js?v=promo-20261212"></script>
+    <script src="story.js?v=promo-20261212"></script>
   </body>
 </html>

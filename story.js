@@ -2,68 +2,68 @@
 
 (() => {
   const $ = (selector) => document.querySelector(selector);
-  const aiTasks = [
+  const caseSteps = [
     {
-      level: '第 1 项 / 解释一道题',
-      prompt: '面积是 13 的正方形，边长怎么求？',
-      result: '<div class="sqrt-preview"><span>√13</span><strong>3.60555…</strong><p>3² &lt; 13 &lt; 4²<br />它怎样继续算出小数位？</p></div>',
-      question: '边长在 3 和 4 之间。更准确的值怎么算？待会儿一起试试。'
+      level: '第 1 步 / 读题',
+      title: '校园里的楼都要联网，网线怎么铺？',
+      result: '<div class="mission-challenge"><span>两条要求</span><strong>每栋楼都要连通<br />网线总长度尽量短</strong></div>',
+      question: '不要求每两栋楼直接相连。只要能沿着网线互相到达，就算连通。'
     },
     {
-      level: '第 2 项 / 整理一份数据',
-      prompt: '把校园的建筑和网线长度，整理成能计算的数据。',
+      level: '第 2 步 / 看数据',
+      title: '把校园的建筑和网线长度，整理成能计算的数据。',
       result: '<table class="mission-table"><thead><tr><th>建筑 A</th><th>建筑 B</th><th>长度</th></tr></thead><tbody><tr><td>网络中心</td><td>教学楼</td><td>5 米</td></tr><tr><td>教学楼</td><td>图书馆</td><td>2 米</td></tr><tr><td>教学楼</td><td>实验楼</td><td>3 米</td></tr></tbody></table>',
       question: '用节点表示建筑，用边表示候选网线，再把长度标上去，程序就有了可以处理的数据。'
     },
     {
-      level: '第 3 项 / 写一个程序',
-      prompt: '把选中的网线长度交给程序，计算总长度。',
+      level: '第 3 步 / 算长度',
+      title: '把选中的网线长度交给程序，计算总长度。',
       result: '<pre class="mission-code"><code><span>// C++98 · 简短程序片段</span>\nint a[3] = {5, 2, 3};\nint s = 0;\nfor (int i = 0; i &lt; 3; i++)\n    s += a[i];\ncout &lt;&lt; s;</code></pre><div class="mission-output">这三条边合计 <b>10 米</b></div>',
       question: '这个程序能算出总长度，但还不能判断选得好不好。有没有更省网线的选法？'
     },
     {
-      level: '第 4 项 / 给出一个方案',
-      prompt: '让所有建筑连通，怎样让网线总长度最短？',
+      level: '第 4 步 / 比方案',
+      title: '让所有建筑连通，怎样让网线总长度最短？',
       result: '<div class="mission-challenge"><span>你的任务</span><strong>全部连通<br />总成本最低</strong><p>选短边就一定正确吗？<br />已经连通的建筑，还需要再加一条线吗？</p></div>',
       question: '先别急着看答案。到校园布线实验时，花两三分钟自己选一组选线。'
     }
   ];
-  let aiStep = 0;
+  let caseStep = 0;
   function animatePanel(panel) {
     panel.classList.remove('is-changing');
     void panel.offsetWidth;
     panel.classList.add('is-changing');
   }
-  function setAiStep(index) {
-    aiStep = index;
-    const task = aiTasks[index];
-    $('[id="ai-level"]').textContent = task.level;
-    $('#ai-prompt').textContent = task.prompt;
-    $('#ai-result').innerHTML = task.result;
-    $('#ai-question').textContent = task.question;
-    $('#ai-progress').textContent = `示例 ${index + 1} / 4`;
-    $('#ai-next').innerHTML = index === 3 ? '什么是信息学？ <span>↓</span>' : index === 0 && window.matchMedia('(max-width: 1000px)').matches ? '先看一道题 <span>↓</span>' : '看看下一项 <span>→</span>';
-    $('#ai-task-panel').setAttribute('aria-labelledby', `ai-tab-${index}`);
-    document.querySelectorAll('[data-ai-step]').forEach((button, i) => {
+  function setCaseStep(index) {
+    caseStep = index;
+    const task = caseSteps[index];
+    $('[id="case-level"]').textContent = task.level;
+    $('#case-question').textContent = task.title;
+    $('#case-result').innerHTML = task.result;
+    $('#case-note').textContent = task.question;
+    $('#case-progress').textContent = `第 ${index + 1} 步 / 共 4 步`;
+    $('#case-next').innerHTML = index === 3 ? '什么是信息学？ <span>↓</span>' : index === 0 && window.matchMedia('(max-width: 1000px)').matches ? '先看一道题 <span>↓</span>' : '看看下一项 <span>→</span>';
+    $('#case-task-panel').setAttribute('aria-labelledby', `case-tab-${index}`);
+    document.querySelectorAll('[data-case-step]').forEach((button, i) => {
       button.classList.toggle('is-active', i === index);
       button.setAttribute('aria-selected', String(i === index));
       button.tabIndex = i === index ? 0 : -1;
     });
-    animatePanel($('#ai-task-panel'));
+    animatePanel($('#case-task-panel'));
   }
-  document.querySelectorAll('[data-ai-step]').forEach((button) => button.addEventListener('click', () => setAiStep(Number(button.dataset.aiStep))));
-  $('#ai-next').addEventListener('click', () => {
+  document.querySelectorAll('[data-case-step]').forEach((button) => button.addEventListener('click', () => setCaseStep(Number(button.dataset.caseStep))));
+  $('#case-next').addEventListener('click', () => {
     const consolePanel = $('.mission-console');
     // In a narrow preview, the task sits below the introduction. Show level 1
     // before advancing, so the four-stage story doesn't start at level 2.
-    if (aiStep === 0 && window.matchMedia('(max-width: 1000px)').matches) {
+    if (caseStep === 0 && window.matchMedia('(max-width: 1000px)').matches) {
       consolePanel.scrollIntoView({behavior: scrollBehavior(), block: 'start'});
       return;
     }
-    if (aiStep < 3) setAiStep(aiStep + 1);
+    if (caseStep < 3) setCaseStep(caseStep + 1);
     else $('#what-is-informatics').scrollIntoView({behavior: scrollBehavior(), block: 'start'});
   });
-  if (window.matchMedia('(max-width: 1000px)').matches) $('#ai-next').innerHTML = '先看一道题 <span>↓</span>';
+  if (window.matchMedia('(max-width: 1000px)').matches) $('#case-next').innerHTML = '先看一道题 <span>↓</span>';
 
   const growthStages = [
     ['先写出一个能运行的程序。', '从输入输出、条件和循环开始。把自己的解题方法写成代码，让它正确运行，就是学习编程的第一步。'],
@@ -135,7 +135,7 @@
     syncHeroAnimation();
   });
 
-  // Abstract data-flow backdrop; it is decorative, not a diagram of an AI model.
+  // Decorative network in the opening section.
   // Stop drawing offscreen or in a hidden tab, and respect both motion controls.
   function createHeroNetwork() {
     const canvas = $('#hero-network');
@@ -228,7 +228,7 @@
     const view = $('.demo-view.is-active');
     const rect = view?.getBoundingClientRect();
     const inExperiment = rect && rect.top < window.innerHeight * .65 && rect.bottom > window.innerHeight * .35;
-    const target = inExperiment ? (view.id === 'demo-newton' ? '#newton-recap' : '#lab-recap') : '#mainline-top';
+    const target = inExperiment ? '#lab-recap' : '#mainline-top';
     const label = inExperiment ? '回到主线 · 实验回顾' : '回到主线开头';
     mainlineReturn.href = target;
     mainlineReturn.setAttribute('aria-label', label);
@@ -244,11 +244,6 @@
     // Pause any running algorithm before returning to the explanation.
     if ($('#play-label').textContent === '暂停') $('#toggle-play').click();
   });
-  document.querySelectorAll('.demo-tab').forEach((button) => button.addEventListener('click', updateReturnDestination));
-  document.querySelectorAll('[data-jump-demo="newton"]').forEach((link) => link.addEventListener('click', () => {
-    // Align the first narrative experiment with the opening question, √13.
-    $('#newton-presets .preset-button:nth-child(4)')?.click();
-  }));
   updateReturnDestination();
 
   if ('IntersectionObserver' in window) {

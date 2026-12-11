@@ -1,38 +1,4 @@
 const CODE_DEFAULTS = {
-  newton: {
-    core: [
-      'double n = 4.0;                 // 目标面积',
-      'double x = 1.0;                 // 初始猜想',
-      'double eps = 0.000001;           // 停止精度',
-      '',
-      'for (int i = 0; i < 10; i++) {',
-      '    double y = n / x;           // 算出另一条边',
-      '    x = (x + y) / 2.0;          // 两条边取平均',
-      '    cout << x << endl;          // 输出新猜想',
-      '    if (fabs(x - y) < eps) break;',
-      '}',
-    ],
-    full: [
-      '#include <cmath>',
-      '#include <iostream>',
-      'using namespace std;',
-      '',
-      'int main() {',
-      '    double n = 4.0;             // 目标面积',
-      '    double x = 1.0;             // 初始猜想',
-      '    double eps = 0.000001;       // 停止精度',
-      '',
-      '    for (int i = 0; i < 10; i++) {',
-      '        double y = n / x;',
-      '        x = (x + y) / 2.0;',
-      '        cout << x << endl;',
-      '        if (fabs(x - y) < eps) break;',
-      '    }',
-      '',
-      '    return 0;',
-      '}',
-    ],
-  },
   dfs: {
     dfs: {
     core: [
@@ -323,10 +289,6 @@ const CODE_DEFAULTS = {
 };
 
 const CODE_LINE_MAP = {
-  newton: {
-    core: { initial: 2, other: 6, average: 7, output: 8 },
-    full: { initial: 7, other: 11, average: 12, output: 13 },
-  },
   dfs: {
     dfs: {
       core: { initial: 1, visit: 4, deliver: 5, complete: 2, move: 9, return: 9, backtrack: 13, failure: 2 },
@@ -347,31 +309,23 @@ const CODE_LINE_MAP = {
   },
 };
 
-const newtonPresets = [
-  { area: 4, label: '完全平方数' },
-  { area: 6, label: '长小数结果' },
-  { area: 10, label: '长小数结果' },
-  { area: 13, label: '质数' },
-  { area: 10007, label: '大质数' },
-];
-
 const state = {
-  activeDemo: 'newton',
-  newtonPreset: 0,
-  newtonSteps: [],
-  newtonIndex: 0,
+  activeDemo: 'dfs',
+
+
+
   mazeKey: 'campus',
   dfsSteps: [],
   dfsIndex: 0,
   playing: false,
   timer: null,
   speed: 300,
-  codePanelOpen: { newton: false, dfs: false },
-  codeMode: { newton: 'core', dfs: 'core' },
+  codePanelOpen: { dfs: false },
+  codeMode: { dfs: 'core' },
   codePhase: { dfs: 'kruskal' },
-  codeEditing: { newton: false, dfs: false },
+  codeEditing: { dfs: false },
   codeLines: {
-    newton: { core: [...CODE_DEFAULTS.newton.core], full: [...CODE_DEFAULTS.newton.full] },
+
     dfs: {
       dfs: { core: [...CODE_DEFAULTS.dfs.dfs.core], full: [...CODE_DEFAULTS.dfs.dfs.full] },
       bfs: { core: [...CODE_DEFAULTS.dfs.bfs.core], full: [...CODE_DEFAULTS.dfs.bfs.full] },
@@ -387,11 +341,6 @@ const state = {
 };
 
 const $ = (selector) => document.querySelector(selector);
-
-function formatNumber(value) {
-  if (Math.abs(value - Math.round(value)) < 1e-9) return String(Math.round(value));
-  return value.toFixed(6);
-}
 
 function escapeHtml(value) {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -417,7 +366,7 @@ function renderCode(target, demo, semanticLine) {
     const lineNumber = index + 1;
     const current = currentLine === lineNumber ? ' is-current' : '';
     const content = editing ? escapeHtml(line) || '&nbsp;' : highlightCode(line) || '&nbsp;';
-    return `<div class="code-line${current}"><span class="line-number">${lineNumber}</span><span class="code-text" data-code-demo="${demo}" data-code-phase="${phase || 'newton'}" data-code-line="${lineNumber}" contenteditable="${editing}" spellcheck="false">${content}</span></div>`;
+    return `<div class="code-line${current}"><span class="line-number">${lineNumber}</span><span class="code-text" data-code-demo="${demo}" data-code-phase="${phase}" data-code-line="${lineNumber}" contenteditable="${editing}" spellcheck="false">${content}</span></div>`;
   }).join('');
   const toggle = document.querySelector(`[data-code-toggle="${demo}"]`);
   if (toggle) toggle.textContent = editing ? '完成编辑' : '编辑代码';
@@ -440,106 +389,6 @@ function setCodePanelOpen(demo, open) {
   if (opener) opener.setAttribute('aria-expanded', open ? 'true' : 'false');
   if (!open) state.codeEditing[demo] = false;
   renderActive();
-}
-
-function newtonStepsFor(preset) {
-  const steps = [];
-  let x = 1;
-  const history = [x];
-  const eps = 0.000001;
-  const add = (line, type, message, thought, values = {}) => {
-    steps.push({ line, type, message, thought, n: preset.area, x, other: preset.area / x, history: [...history], ...values });
-  };
-  add('initial', 'initial', `初始猜想 x₀ = 1，当前矩形是 1 × ${formatNumber(preset.area)}。`, '先大胆猜一个边长。程序不要求一开始就猜对，而是准备不断修正。');
-  for (let i = 0; i < 10; i += 1) {
-    const other = preset.area / x;
-    add('other', 'other', `如果一条边是 ${formatNumber(x)}，另一条边就是 ${formatNumber(other)}。`, '矩形面积必须保持为 N，所以另一条边可以用 N / x 算出来。先不要急着取整。', { iteration: i });
-    x = (x + other) / 2;
-    history.push(x);
-    add('average', 'average', `两条边取平均，得到下一次猜想：${formatNumber(x)}。`, '新的猜测同时参考了原来的 x 和另一条边，通常会更接近答案。', { iteration: i + 1 });
-    const gap = Math.abs(x - preset.area / x);
-    add('output', 'output', `第 ${i + 1} 次修正完成，差距为 ${formatNumber(gap)}。`, gap < eps ? '两条边已经足够接近，程序停止。' : '差距还没有达到停止条件，程序继续下一轮。', { iteration: i + 1 });
-    if (gap < eps) break;
-  }
-  return steps;
-}
-
-function renderNewtonPresets() {
-  $('#newton-presets').innerHTML = newtonPresets.map((item, index) => `
-    <button class="preset-button newton-preset${index === state.newtonPreset ? ' is-selected' : ''}" data-index="${index}">
-      <span class="preset-number">${String(index + 1).padStart(2, '0')}</span>
-      <span><strong>${item.area}</strong><small>${item.label}</small></span>
-    </button>
-  `).join('');
-  document.querySelectorAll('.newton-preset').forEach((button) => {
-    button.addEventListener('click', () => {
-      state.newtonPreset = Number(button.dataset.index);
-      stopPlayback();
-      state.newtonSteps = newtonStepsFor(newtonPresets[state.newtonPreset]);
-      state.newtonIndex = 0;
-      renderNewtonPresets();
-      renderNewton();
-    });
-  });
-}
-
-function renderNewton() {
-  const preset = newtonPresets[state.newtonPreset];
-  const step = state.newtonSteps[state.newtonIndex];
-  const x = step.x;
-  const other = step.other;
-  const gap = Math.abs(x - other);
-  const iteration = step.iteration || 0;
-  const maxWidth = 260;
-  const maxHeight = 142;
-  const scale = Math.min(maxWidth / Math.max(x, 0.0001), maxHeight / Math.max(other, 0.0001));
-  const width = Math.max(25, x * scale);
-  const height = Math.max(25, other * scale);
-  const rectX = 545 - width / 2;
-  const rectY = 207 - height / 2;
-
-  $('#newton-area-heading').textContent = formatNumber(preset.area);
-  $('#target-square').setAttribute('x', 86);
-  $('#target-square').setAttribute('y', 135);
-  $('#target-square').setAttribute('width', 150);
-  $('#target-square').setAttribute('height', 150);
-  $('#target-area-label').setAttribute('x', 161);
-  $('#target-area-label').setAttribute('y', 216);
-  $('#target-area-label').textContent = `面积 ${formatNumber(preset.area)}`;
-  $('#target-side-label').textContent = `理想边长：${formatNumber(Math.sqrt(preset.area))}`;
-  $('#rectangle-shape').setAttribute('x', rectX);
-  $('#rectangle-shape').setAttribute('y', rectY);
-  $('#rectangle-shape').setAttribute('width', width);
-  $('#rectangle-shape').setAttribute('height', height);
-  $('#rectangle-area-label').setAttribute('x', 545);
-  $('#rectangle-area-label').setAttribute('y', 302);
-  $('#rectangle-area-label').textContent = `面积保持为 ${formatNumber(preset.area)}`;
-  $('#rectangle-long-label').setAttribute('x', 545);
-  $('#rectangle-long-label').setAttribute('y', Math.max(105, rectY - 14));
-  $('#rectangle-long-label').textContent = `x = ${formatNumber(x)}`;
-  $('#rectangle-short-label').setAttribute('x', 742);
-  $('#rectangle-short-label').setAttribute('y', 125);
-  $('#rectangle-short-label').textContent = `N / x = ${formatNumber(other)}`;
-  $('#newton-round-label').textContent = iteration ? `第 ${iteration} 次修正` : '初始猜想 x₀ = 1';
-  $('#newton-step-chip').textContent = `${state.newtonIndex + 1} / ${state.newtonSteps.length}`;
-  $('#newton-explanation').textContent = step.message;
-  $('#newton-thought').textContent = step.thought;
-  $('#newton-x').textContent = formatNumber(x);
-  $('#newton-other').textContent = formatNumber(other);
-  $('#newton-gap').textContent = formatNumber(gap);
-  $('#newton-iteration').textContent = iteration;
-  if (state.newtonIndex === state.newtonSteps.length - 1) {
-    $('#newton-result-label').textContent = preset.area === 4 ? '√4 = 2' : `√${formatNumber(preset.area)} ≈ ${formatNumber(x)}`;
-  } else {
-    $('#newton-result-label').textContent = '进行中';
-  }
-  renderCode($('#newton-code'), 'newton', step.line);
-  const maxHistory = Math.max(...step.history);
-  $('#newton-history').innerHTML = step.history.map((value, index) => {
-    const heightValue = 8 + (value / maxHistory) * 29;
-    return `<span class="history-bar${index === step.history.length - 1 ? ' is-last' : ''}" style="height:${heightValue}px" title="${formatNumber(value)}"></span>`;
-  }).join('');
-  updatePlaybackControls();
 }
 
 const deliveryScenarios = {
@@ -985,16 +834,13 @@ function renderDFS() {
 }
 
 function currentSteps() {
-  if (state.activeDemo === 'newton') return state.newtonSteps;
   return state.dfsSteps;
 }
 function currentIndex() {
-  if (state.activeDemo === 'newton') return state.newtonIndex;
   return state.dfsIndex;
 }
 function setCurrentIndex(value) {
-  if (state.activeDemo === 'newton') state.newtonIndex = value;
-  else state.dfsIndex = value;
+  state.dfsIndex = value;
 }
 
 function updatePlaybackControls() {
@@ -1005,13 +851,7 @@ function updatePlaybackControls() {
   $('#toggle-play').disabled = !steps.length;
 }
 
-function renderActive() { if (state.activeDemo === 'newton') renderNewton(); else renderDFS(); }
-
-function placePlaybackBar(demo) {
-  const bar = $('#playback-bar');
-  const anchor = demo === 'dfs' ? document.querySelector('.delivery-board-wrap') : $('#newton-explanation');
-  if (bar && anchor) anchor.after(bar);
-}
+function renderActive() { renderDFS(); }
 
 function stepBy(delta) {
   const steps = currentSteps();
@@ -1039,17 +879,6 @@ function startPlayback() {
   state.timer = setInterval(() => stepBy(1), state.speed);
 }
 
-document.querySelectorAll('.demo-tab').forEach((button) => {
-  button.addEventListener('click', () => {
-    stopPlayback();
-    state.activeDemo = button.dataset.demo;
-    document.querySelectorAll('.demo-tab').forEach((tab) => tab.classList.toggle('is-active', tab === button));
-    document.querySelectorAll('.demo-view').forEach((view) => view.classList.toggle('is-active', view.id === `demo-${state.activeDemo}`));
-    placePlaybackBar(state.activeDemo);
-    renderActive();
-  });
-});
-
 $('#previous-step').addEventListener('click', () => stepBy(-1));
 $('#next-step').addEventListener('click', () => stepBy(1));
 $('#toggle-play').addEventListener('click', () => { if (state.playing) stopPlayback(); else startPlayback(); });
@@ -1069,17 +898,6 @@ $('#speed-range').addEventListener('input', (event) => {
 });
 
 document.addEventListener('click', (event) => {
-  const demoJump = event.target.closest('[data-jump-demo]');
-  if (demoJump) {
-    event.preventDefault();
-    const demo = demoJump.dataset.jumpDemo;
-    const tab = document.querySelector(`.demo-tab[data-demo="${demo}"]`);
-    if (tab) tab.click();
-    window.setTimeout(() => {
-      document.querySelector(`#demo-${demo}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 40);
-    return;
-  }
   const infoToggle = event.target.closest('[data-info-toggle]');
   if (infoToggle) {
     const info = document.querySelector(`#${infoToggle.dataset.infoToggle}-algorithm-info`);
@@ -1188,12 +1006,8 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-state.newtonSteps = newtonStepsFor(newtonPresets[0]);
 rebuildMazeState();
-placePlaybackBar(state.activeDemo);
-renderNewtonPresets();
 renderMazePresets();
-renderNewton();
 renderDFS();
 
 const revealItems = document.querySelectorAll('.reveal');

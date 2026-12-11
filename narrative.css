@@ -235,3 +235,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 @media (max-width:1000px) { .mainline-hero { grid-template-columns: 1fr; } .hero-console.mission-console { max-width: none; } }
 @media (max-width:640px) { .app-shell { width: calc(100% - 24px); } .offline-badge { display: none; } .mainline-hero { padding: 24px 18px; } .mission-body { padding: 20px; } .console-top { flex-wrap: wrap; } .sqrt-preview strong { font-size: 27px; } .sqrt-preview > span { font-size: 42px; } .mission-footer { flex-wrap: wrap; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Only one classroom experiment is offered. */
+.lab-launch-grid.lab-launch-single { grid-template-columns: minmax(0, 1fr); }
+
+/* Keep the decorative orbit within the opening panel. */
+html { overflow-x: clip; }
