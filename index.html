@@ -2,77 +2,812 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
+    <meta name="project-revision" content="ht2-public-v4-20261212" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#07131f" />
-    <title>stickman的信息学体验馆</title>
+    <title>西安市航天二中｜信息学课程展示</title>
     <meta name="description" content="认识信息学和信奥竞赛，动手试试怎样给校园铺设总长度最短的网线。" />
-    <link rel="icon" type="image/svg+xml" href="assets/stickman-logo.svg" />
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="narrative.css?v=promo-20261212" />
+    
+    <style>
+:root {
+  --paper: #f5f2ea;
+  --paper-deep: #ebe7dd;
+  --ink: #17272d;
+  --muted: #6b7777;
+  --line: #d8ddd6;
+  --panel: #fffdf8;
+  --teal: #198f82;
+  --teal-deep: #12675f;
+  --yellow: #f4c95d;
+  --yellow-soft: #fff1bf;
+  --coral: #e8755e;
+  --green: #4d9b68;
+  --blue: #3f86b8;
+  --shadow: 0 14px 36px rgba(28, 44, 45, 0.08);
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 0; background: var(--paper); }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, [contenteditable="true"]:focus-visible {
+  outline: 3px solid rgba(25, 143, 130, .35);
+  outline-offset: 2px;
+}
+
+.app-shell { width: min(1500px, calc(100vw - 48px)); margin: 0 auto; min-height: 100vh; padding: 28px 0 34px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 0 6px 22px; }
+.brand-block { display: flex; align-items: center; gap: 13px; }
+.brand-mark { width: 42px; height: 42px; display: grid; place-items: center; color: #fffdf8; background: var(--ink); border-radius: 10px; font-size: 25px; font-weight: 700; }
+.eyebrow, .section-label { margin: 0; color: var(--teal-deep); font-size: 11px; font-weight: 800; letter-spacing: 1.5px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 25px; line-height: 1.15; letter-spacing: 0; }
+.offline-badge { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: rgba(255,255,255,.4); font-size: 12px; }
+.status-dot, .playback-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(77,155,104,.13); }
+
+.demo-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.demo-tab { display: flex; align-items: center; gap: 14px; padding: 15px 18px; text-align: left; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 8px; transition: .2s ease; }
+.demo-tab:hover { border-color: #aabbb2; background: rgba(255,255,255,.35); }
+.demo-tab.is-active { color: var(--ink); background: var(--panel); border-color: var(--teal); box-shadow: var(--shadow); }
+.tab-index { color: var(--teal); font-family: Consolas, monospace; font-size: 12px; font-weight: 800; }
+.demo-tab strong, .demo-tab small { display: block; }
+.demo-tab strong { font-size: 15px; }
+.demo-tab small { margin-top: 3px; color: var(--muted); font-size: 12px; }
+
+.demo-view { display: none; }
+.demo-view.is-active { display: block; }
+.control-strip, .stage-panel, .code-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); }
+.control-strip { display: flex; justify-content: space-between; align-items: center; min-height: 70px; padding: 12px 16px 12px 20px; margin-bottom: 16px; }
+.strip-heading { min-width: 220px; }
+.strip-note { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+.preset-list { display: flex; gap: 8px; }
+.preset-button { display: flex; align-items: center; gap: 9px; min-width: 116px; padding: 8px 11px; text-align: left; color: var(--muted); background: #faf9f4; border: 1px solid var(--line); border-radius: 6px; }
+.preset-button:hover { border-color: #aabbb2; }
+.preset-button.is-selected { color: var(--ink); border-color: var(--teal); background: #eaf5ef; }
+.preset-number { display: grid; place-items: center; width: 25px; height: 25px; color: var(--teal-deep); background: #d8eee4; border-radius: 5px; font-size: 11px; font-weight: 800; }
+.preset-button strong, .preset-button small { display: block; white-space: nowrap; }
+.preset-button strong { font-size: 12px; }
+.preset-button small { margin-top: 2px; color: var(--muted); font-size: 10px; }
+
+.workspace-grid { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(380px, .92fr); gap: 16px; align-items: stretch; }
+.workspace-grid.code-collapsed { grid-template-columns: minmax(0, 1fr); }
+.stage-panel, .code-panel { min-width: 0; overflow: hidden; }
+.is-hidden { display: none !important; }
+.panel-heading { display: flex; justify-content: space-between; align-items: flex-start; padding: 21px 22px 16px; }
+.panel-heading h2 { margin-top: 6px; font-size: 19px; line-height: 1.3; }
+.compact-heading { padding-bottom: 12px; }
+.heading-actions, .code-heading-actions { display: flex; align-items: flex-start; gap: 8px; }
+.code-open { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 5px 9px; color: var(--teal-deep); background: #eaf5ef; border: 1px solid #c3ded0; border-radius: 5px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+.code-open:hover { background: #dff1e8; }
+.info-toggle { display: inline-flex; align-items: center; min-height: 28px; padding: 5px 9px; color: #725516; background: #fff6d8; border: 1px solid #ead28b; border-radius: 5px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+.info-toggle:hover { background: #ffefb5; }
+.algorithm-info { margin: 0 18px 12px; padding: 14px 16px; background: #f8faf5; border: 1px solid #dce6dc; border-left: 4px solid var(--yellow); border-radius: 7px; }
+.algorithm-info.is-hidden { display: none; }
+.algorithm-info-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 11px; }
+.algorithm-info-heading h3 { margin-top: 3px; color: var(--ink); font-size: 16px; }
+.algorithm-badge { flex: 0 0 auto; padding: 4px 8px; color: #725516; background: #fff1bd; border: 1px solid #ead28b; border-radius: 999px; font-size: 10px; font-weight: 800; }
+.algorithm-info-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.algorithm-info-grid article { min-height: 108px; padding: 11px 12px; background: #fffdf8; border: 1px solid #e2e9df; border-radius: 6px; }
+.algorithm-info-grid h4 { margin-bottom: 5px; color: var(--teal-deep); font-size: 12px; }
+.algorithm-info-grid p, .algorithm-note { color: #4e5e5d; font-size: 12px; line-height: 1.6; }
+.algorithm-note { margin-top: 10px; padding: 9px 11px; background: #eef5f0; border-radius: 5px; }
+.algorithm-note strong { color: var(--ink); }
+.code-icon { color: var(--teal); font-family: Consolas, monospace; font-size: 12px; }
+.step-chip, .language-tag { padding: 5px 8px; color: var(--teal-deep); background: #e6f2ed; border-radius: 5px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.language-tag { color: #8b6e18; background: var(--yellow-soft); font-family: Consolas, monospace; }
+.code-close { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 5px; font-size: 20px; line-height: 1; }
+.code-close:hover { color: var(--ink); background: #f2f0e8; }
+
+.newton-stage { padding: 0 18px 14px; }
+.newton-svg { display: block; width: 100%; min-height: 320px; overflow: visible; border: 1px solid #e0e4dc; border-radius: 7px; background: #f0f3eb; }
+.svg-kicker { fill: var(--teal-deep); font-size: 11px; font-weight: 800; letter-spacing: 1px; }
+.svg-title { fill: var(--ink); font-size: 19px; font-weight: 800; }
+.svg-area-label { fill: var(--ink); font-size: 14px; font-weight: 800; }
+.svg-muted, .svg-footnote { fill: var(--muted); font-size: 12px; }
+.svg-footnote { font-size: 13px; }
+.svg-measure { fill: var(--ink); font-size: 13px; font-weight: 700; }
+.svg-arrow-line { stroke: #aab8b0; stroke-width: 2; stroke-dasharray: 4 5; }
+.svg-arrow-head { fill: none; stroke: #aab8b0; stroke-width: 2; }
+.step-explanation { min-height: 42px; display: flex; align-items: center; margin-top: 10px; padding: 10px 13px; color: #315d57; background: #edf7f0; border-left: 4px solid var(--teal); border-radius: 4px; font-size: 13px; line-height: 1.45; }
+
+.metrics-row { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+.metric { min-width: 0; padding: 12px 14px 14px; border-right: 1px solid var(--line); }
+.metric:last-child { border-right: 0; }
+.metric span { display: block; color: var(--muted); font-size: 11px; }
+.metric strong { display: block; margin-top: 5px; overflow: hidden; color: var(--ink); font-family: Consolas, monospace; font-size: 16px; text-overflow: ellipsis; white-space: nowrap; }
+.metric-accent strong { color: var(--teal-deep); }
+
+.code-panel { display: flex; flex-direction: column; }
+.code-tabs { display: flex; gap: 5px; margin: 0 16px 7px; padding-bottom: 1px; border-bottom: 1px solid var(--line); }
+.code-tab { padding: 6px 9px; color: var(--muted); background: transparent; border: 0; border-bottom: 2px solid transparent; font-size: 11px; font-weight: 800; }
+.code-tab:hover { color: var(--teal-deep); }
+.code-tab.is-active { color: var(--teal-deep); border-bottom-color: var(--teal); }
+.code-note { margin: 0 16px 8px; color: var(--muted); font-size: 11px; line-height: 1.4; }
+.code-window { margin: 0 16px; padding: 13px 0; min-height: 245px; max-height: 520px; overflow: auto; color: #dce9e3; background: #1d2d35; border-radius: 6px; font-family: Consolas, "Courier New", monospace; font-size: 13px; line-height: 1.85; }
+.code-actions { display: flex; justify-content: flex-end; gap: 7px; margin: 0 16px 8px; }
+.code-action { padding: 5px 9px; color: var(--teal-deep); background: #eaf5ef; border: 1px solid #c3ded0; border-radius: 4px; font-size: 11px; font-weight: 700; }
+.code-action:hover { background: #dff1e8; }
+.muted-action { color: var(--muted); background: transparent; border-color: var(--line); }
+.muted-action:hover { background: #f2f0e8; }
+.code-line { display: flex; min-height: 24px; padding: 0 13px; border-left: 3px solid transparent; transition: background .18s ease, border-color .18s ease; }
+.code-line.is-current { background: rgba(244,201,93,.18); border-left-color: var(--yellow); }
+.line-number { width: 25px; flex: 0 0 25px; color: #789098; user-select: none; text-align: right; }
+.code-text { padding-left: 14px; white-space: pre; }
+.code-text[contenteditable="true"] { outline: 0; color: #fff4c9; cursor: text; }
+.code-text[contenteditable="true"]:focus { text-decoration: underline; text-decoration-color: var(--yellow); text-underline-offset: 4px; }
+.code-keyword { color: #7dd5c0; }
+.code-number { color: #f4c95d; }
+.code-comment { color: #8da1a0; }
+.state-card, .stack-card, .history-block { margin: 14px 16px 0; padding: 13px; border: 1px solid var(--line); border-radius: 6px; background: #faf9f3; }
+.state-card-heading, .history-heading { display: flex; justify-content: space-between; align-items: center; color: var(--teal-deep); font-size: 12px; font-weight: 800; }
+.state-symbol { display: grid; place-items: center; width: 20px; height: 20px; color: #fffdf8; background: var(--coral); border-radius: 50%; font-size: 12px; }
+.state-card p { margin-top: 8px; color: #4e5e5d; font-size: 12px; line-height: 1.55; }
+.history-block { margin-bottom: 16px; }
+.history-heading span:last-child { color: var(--muted); font-weight: 600; }
+.history-track { display: flex; align-items: flex-end; gap: 5px; height: 42px; margin-top: 11px; }
+.history-bar { flex: 1; min-width: 8px; max-width: 38px; background: var(--teal); border-radius: 3px 3px 0 0; opacity: .78; }
+.history-bar.is-last { background: var(--yellow); opacity: 1; }
+
+.playback-bar { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 14px; margin-top: 12px; padding: 9px 12px; background: var(--ink); border-radius: 8px; box-shadow: 0 12px 24px rgba(23,39,45,.15); }
+.playback-label { display: flex; align-items: center; gap: 10px; min-width: 125px; color: #dce9e3; font-size: 12px; }
+.playback-pulse { background: var(--yellow); box-shadow: 0 0 0 4px rgba(244,201,93,.13); }
+.playback-controls { display: flex; gap: 7px; }
+.control-button { min-height: 32px; padding: 6px 11px; border-radius: 5px; font-size: 11px; font-weight: 700; }
+.control-button.primary { color: var(--ink); background: var(--yellow); border: 1px solid var(--yellow); }
+.control-button.secondary { color: #edf4ef; background: #2d4148; border: 1px solid #43585e; }
+.control-button.ghost { color: #c1cfca; background: transparent; border: 1px solid #43585e; }
+.control-button:hover { filter: brightness(1.08); }
+.control-button:disabled { cursor: not-allowed; opacity: .5; filter: none; }
+.speed-control { display: flex; align-items: center; gap: 8px; min-width: 170px; color: #c1cfca; font-size: 11px; }
+.speed-control input { width: 90px; accent-color: var(--yellow); }
+.speed-control span:last-child { min-width: 26px; color: var(--yellow); }
+
+.maze-stage { padding: 0 18px 14px; }
+.delivery-board-wrap { display: grid; place-items: center; min-height: 540px; padding: 16px; background: #edf1e9; border: 1px solid #e0e4dc; border-radius: 7px; }
+.delivery-map { display: block; width: 100%; max-width: 1000px; min-height: 500px; overflow: visible; border-radius: 7px; background: #f4f6ef; }
+.delivery-road { fill: none; stroke: #c2ccc6; stroke-width: 6; stroke-linecap: round; opacity: .55; transition: stroke .2s ease, stroke-width .2s ease, opacity .2s ease; }
+.delivery-road.is-candidate { stroke: #397fa5; stroke-width: 10; opacity: 1; }
+.delivery-road.is-active { stroke: #e2aa25; stroke-width: 13; opacity: 1; filter: drop-shadow(0 2px 2px rgba(189,143,31,.3)); }
+.delivery-road.is-final { stroke: #2f8b59; stroke-width: 12; opacity: 1; }
+.delivery-road.is-rejected { stroke: #c85b4b; stroke-width: 10; opacity: .9; stroke-dasharray: 8 6; }
+.delivery-road-label rect { fill: #fffdf8; stroke: #b8c6bd; stroke-width: 1.5; }
+.delivery-road-label text { fill: #315e58; font-family: Consolas, "Microsoft YaHei", sans-serif; font-size: 15px; font-weight: 900; }
+.delivery-road-label.is-candidate rect { fill: #e4f1f7; stroke: #397fa5; stroke-width: 2; }
+.delivery-road-label.is-candidate text { fill: #225d7d; }
+.delivery-road-label.is-active rect { fill: #fff0b5; stroke: #d39816; stroke-width: 2.5; }
+.delivery-road-label.is-active text { fill: #795d12; }
+.delivery-road-label.is-final rect { fill: #dff1e8; stroke: #2f8b59; stroke-width: 2; }
+.delivery-road-label.is-final text { fill: #21623e; }
+.delivery-road-label.is-rejected rect { fill: #ffe2da; stroke: #c85b4b; stroke-width: 2; }
+.delivery-road-label.is-rejected text { fill: #8b3427; }
+.delivery-road-label-edge { fill: #5b6f6b; font-family: Consolas, "Microsoft YaHei", sans-serif; font-size: 10px; font-weight: 800; }
+.delivery-road-label-weight { fill: #17272d; font-family: Consolas, "Microsoft YaHei", sans-serif; font-size: 14px; font-weight: 900; }
+.delivery-road-label.is-candidate .delivery-road-label-edge, .delivery-road-label.is-candidate .delivery-road-label-weight { fill: #225d7d; }
+.delivery-road-label.is-active .delivery-road-label-edge, .delivery-road-label.is-active .delivery-road-label-weight { fill: #795d12; }
+.delivery-road-label.is-final .delivery-road-label-edge, .delivery-road-label.is-final .delivery-road-label-weight { fill: #21623e; }
+.delivery-road-label.is-rejected .delivery-road-label-edge, .delivery-road-label.is-rejected .delivery-road-label-weight { fill: #8b3427; }
+.delivery-road[data-edge-id], .delivery-road-label[data-edge-id] { cursor: pointer; }
+.delivery-node circle { fill: #fffdf8; stroke: #aab8b0; stroke-width: 3; transition: fill .2s ease, stroke .2s ease, r .2s ease; }
+.delivery-node.is-start circle { fill: #d8eee4; stroke: var(--teal); }
+.delivery-node.is-building circle { fill: #fffdf8; stroke: #748983; }
+.delivery-node.is-customer circle { fill: #fff1bf; stroke: #c39a2c; }
+.delivery-node.is-settled circle { fill: #d9e8ee; stroke: #6e9db0; }
+.delivery-node.is-frontier circle { stroke: var(--yellow); stroke-width: 5; }
+.delivery-node.is-current circle { fill: var(--yellow); stroke: #bd8f1f; stroke-width: 5; }
+.delivery-node.is-final circle { fill: var(--green); stroke: #2e7549; }
+.delivery-node-short { fill: var(--ink); font-family: Consolas, monospace; font-size: 15px; font-weight: 900; }
+.delivery-node.is-final .delivery-node-short { fill: #fffdf8; }
+.delivery-node-label { fill: var(--ink); font-size: 12px; font-weight: 800; paint-order: stroke; stroke: #f4f6ef; stroke-width: 7px; stroke-linejoin: round; }
+.delivery-decision { display: grid; grid-template-columns: minmax(190px, .85fr) minmax(0, 1.5fr); gap: 14px; margin-top: 12px; padding: 11px 13px; background: #f8faf5; border: 1px solid var(--line); border-left: 4px solid var(--teal); border-radius: 6px; }
+.delivery-decision strong { display: block; margin-top: 4px; color: var(--ink); font-size: 13px; }
+.delivery-decision p { margin-top: 4px; color: #4e5e5d; font-size: 12px; line-height: 1.45; }
+.road-swatch { background: #cbd4cf; border-color: #b5c1ba; }
+.candidate-swatch { background: #397fa5; border-color: #397fa5; }
+.delivery-legend { gap: 12px; }
+.delivery-guess-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
+.delivery-guess { min-height: 72px; }
+.delivery-guess .route-card-order { white-space: normal; line-height: 1.4; }
+.delivery-guess .route-card-result { min-height: 14px; }
+.maze-board-wrap { display: grid; place-items: center; min-height: 360px; padding: 22px; background: #edf1e9; border: 1px solid #e0e4dc; border-radius: 7px; }
+.maze-board { display: grid; gap: 3px; width: min(100%, 650px); padding: 8px; background: #cbd3c9; border-radius: 5px; box-shadow: inset 0 0 0 1px rgba(23,39,45,.08); }
+.maze-cell { position: relative; display: grid; place-items: center; aspect-ratio: 1; min-width: 0; border-radius: 2px; background: #fbfaf5; color: var(--ink); font-size: clamp(10px, 1.3vw, 15px); font-weight: 800; transition: background .18s ease, transform .18s ease, box-shadow .18s ease; }
+.maze-cell.wall { background: var(--ink); }
+.maze-cell.start, .maze-cell.end, .maze-cell.delivery { background: #d8eee4; color: var(--teal-deep); }
+.maze-cell.delivery { border: 2px solid #8bc3a6; }
+.maze-cell.delivery.delivered { background: var(--green); border-color: var(--green); color: #fffdf8; }
+.maze-cell.current { z-index: 1; background: var(--yellow); box-shadow: 0 0 0 3px #fffdf8, 0 0 0 5px #d19e24; transform: scale(1.03); }
+.maze-cell.visited { background: #c6dfeb; }
+.maze-cell.dead { background: #f3b4a5; }
+.maze-cell.final-path { background: var(--green); color: #fffdf8; }
+.maze-cell.current.final-path { background: var(--green); }
+.maze-cell.dfs-path { background: #f8dc84; box-shadow: inset 0 0 0 2px rgba(189,143,31,.32); }
+.maze-cell.candidate-path { background: #86b9d3; color: #173a4a; box-shadow: inset 0 0 0 2px rgba(63,134,184,.35); }
+.maze-cell.final-path { background: var(--green); color: #fffdf8; box-shadow: inset 0 0 0 2px rgba(30,100,59,.2); }
+.maze-cell.unreachable { background: #f3b4a5; color: #7c342a; box-shadow: inset 0 0 0 2px var(--coral); }
+.maze-cell.delivery.delivered { background: var(--green); border-color: #2e7549; color: #fffdf8; }
+.maze-cell.current.delivery.delivered { background: var(--green); }
+.maze-legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-top: 12px; color: var(--muted); font-size: 11px; }
+.maze-legend span { display: flex; align-items: center; gap: 5px; }
+.legend-swatch { width: 11px; height: 11px; display: inline-block; border-radius: 2px; background: #fbfaf5; border: 1px solid var(--line); }
+.start-swatch { background: #d8eee4; border-color: #8bc3a6; }.explore-swatch { background: var(--yellow); }.visited-swatch { background: #c6dfeb; }.dead-swatch { background: #f3b4a5; }.rejected-swatch { background: #ffe2da; border-color: #c85b4b; }.path-swatch { background: var(--green); }
+.maze-metrics { margin-top: 0; }
+.stack-card { margin-top: 14px; }
+.stack-count { color: var(--muted); font-weight: 600; }
+.stack-list { display: flex; flex-wrap: wrap; gap: 5px; min-height: 29px; margin-top: 10px; }
+.stack-item { padding: 5px 7px; color: #315d57; background: #dff1e8; border-radius: 4px; font-family: Consolas, monospace; font-size: 11px; }
+.stack-item.is-accepted { color: #21623e; background: #dff1e8; }
+.stack-item.is-rejected { color: #8b3427; background: #ffe2da; }
+.stack-item:last-child { color: var(--ink); background: var(--yellow-soft); }
+.maze-thought-card { margin-top: 12px; margin-bottom: 16px; }
+
+.route-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 15px; padding: 11px 13px; background: #f7f8f2; border: 1px solid var(--line); border-radius: 6px; }
+.route-toolbar strong { display: block; margin-top: 4px; color: var(--ink); font-size: 13px; }
+.route-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.route-button { min-height: 30px; padding: 6px 10px; color: var(--muted); background: #fffdf8; border: 1px solid var(--line); border-radius: 5px; font-size: 11px; font-weight: 800; }
+.route-button:hover { color: var(--teal-deep); border-color: #9fbeb0; background: #eaf5ef; }
+.route-button.is-active { color: #fffdf8; background: var(--teal-deep); border-color: var(--teal-deep); }
+.route-button:disabled { cursor: not-allowed; color: #a8b1ad; background: #f0f0eb; border-color: #dfe2dc; }
+.route-comparison { margin-top: 10px; padding: 12px 13px 13px; background: #fffdf8; border: 1px solid var(--line); border-radius: 6px; }
+.route-comparison-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.route-comparison-heading strong { display: block; margin-top: 4px; color: var(--ink); font-size: 13px; }
+.route-result { flex: 0 0 auto; padding: 5px 8px; color: var(--teal-deep); background: #e6f2ed; border-radius: 4px; font-family: Consolas, monospace; font-size: 11px; font-weight: 800; }
+.route-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
+.route-card { min-width: 0; padding: 9px 10px; text-align: left; color: var(--muted); background: #f7f8f2; border: 1px solid var(--line); border-radius: 5px; }
+.route-card:hover, .route-card.is-active { color: var(--ink); border-color: #78ad98; background: #edf7f0; }
+.route-card.is-best { border-color: var(--teal); box-shadow: inset 3px 0 0 var(--teal); }
+.route-card-top, .route-card-order, .route-card-result { display: flex; justify-content: space-between; gap: 8px; }
+.route-card-top { color: var(--ink); font-size: 11px; }
+.route-card-top span { color: var(--teal-deep); font-family: Consolas, monospace; font-weight: 800; }
+.route-card-order { display: block; margin-top: 6px; overflow: hidden; color: var(--muted); font-family: Consolas, monospace; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.route-card-result { display: block; margin-top: 5px; color: var(--teal-deep); font-size: 10px; }
+
+@media (max-width: 1180px) {
+  .app-shell { width: calc(100vw - 28px); }
+  .workspace-grid { grid-template-columns: minmax(0, 1.35fr) minmax(350px, .9fr); }
+  .workspace-grid.code-collapsed { grid-template-columns: minmax(0, 1fr); }
+  .preset-button { min-width: 100px; }
+  .control-strip { align-items: flex-start; }
+  .route-toolbar { align-items: flex-start; flex-direction: column; }
+  .route-actions { justify-content: flex-start; }
+}
+
+@media (max-width: 900px) {
+  .app-shell { width: calc(100vw - 24px); padding-top: 18px; }
+  .workspace-grid, .workspace-grid.code-collapsed { grid-template-columns: minmax(0, 1fr); }
+  .control-strip { align-items: stretch; flex-direction: column; gap: 12px; }
+  .strip-heading { min-width: 0; }
+  .preset-list { max-width: 100%; overflow-x: auto; padding-bottom: 2px; }
+  .preset-button { flex: 0 0 auto; }
+  .code-panel { min-height: 0; }
+  .playback-bar { align-items: stretch; flex-wrap: wrap; }
+  .playback-label { flex: 1 1 100%; }
+  .speed-control { flex: 1 1 180px; min-width: 0; }
+}
+
+@media (max-width: 640px) {
+  .app-shell { width: calc(100vw - 20px); padding: 16px 0 24px; }
+  .topbar { align-items: flex-start; flex-direction: column; gap: 14px; padding-bottom: 16px; }
+  h1 { font-size: 21px; }
+  .demo-tabs { gap: 7px; }
+  .demo-tab { padding: 12px 11px; }
+  .panel-heading { gap: 12px; flex-direction: column; padding: 16px 15px 13px; }
+  .heading-actions { align-items: center; width: 100%; justify-content: space-between; }
+  .algorithm-info { margin-right: 10px; margin-left: 10px; }
+  .algorithm-info-grid { grid-template-columns: 1fr; }
+  .newton-stage, .maze-stage { padding-right: 10px; padding-left: 10px; }
+  .newton-svg { min-height: 250px; }
+  .maze-board-wrap { min-height: 0; padding: 10px 6px; overflow-x: auto; }
+  .maze-board { min-width: 420px; }
+  .delivery-board-wrap { min-height: 0; padding: 6px; overflow-x: auto; }
+  .delivery-map { min-width: 620px; }
+  .delivery-decision { grid-template-columns: 1fr; gap: 8px; }
+  .delivery-guess-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metrics-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metric:nth-child(2) { border-right: 0; }
+  .metric:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
+  .playback-controls { flex: 1 1 100%; flex-wrap: wrap; }
+  .control-button { flex: 1 1 auto; }
+  .speed-control { flex-basis: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* 信息学体验馆：一页式主线视觉 */
+:root {
+  --tech-bg: #07131f;
+  --tech-bg-deep: #040b13;
+  --tech-card: rgba(12, 29, 43, .82);
+  --tech-line: rgba(119, 207, 216, .2);
+  --tech-cyan: #74e4e5;
+  --tech-blue: #68aef7;
+  --tech-lime: #b8ef91;
+  --tech-text: #e7f5f3;
+  --tech-muted: #9ab1b9;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  color: var(--tech-text);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(27, 109, 137, .28), transparent 27rem),
+    radial-gradient(circle at 88% 24%, rgba(87, 65, 154, .18), transparent 30rem),
+    linear-gradient(145deg, var(--tech-bg) 0%, #0a1e2d 48%, var(--tech-bg-deep) 100%);
+  overflow-x: hidden;
+}
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: linear-gradient(rgba(115, 220, 224, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(115, 220, 224, .045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black, transparent 82%);
+  content: "";
+  pointer-events: none;
+}
+.app-shell { width: min(1500px, calc(100vw - 52px)); padding: 26px 0 72px; }
+.topbar { position: relative; z-index: 5; padding: 0 8px 20px; }
+.brand-mark { color: #07131f; background: linear-gradient(145deg, var(--tech-cyan), var(--tech-lime)); box-shadow: 0 0 28px rgba(116, 228, 229, .28); }
+.eyebrow, .section-label { color: var(--tech-cyan); }
+.topbar h1 { color: var(--tech-text); letter-spacing: .04em; }
+.offline-badge { color: #b9d2d4; background: rgba(12, 29, 43, .72); border-color: rgba(148, 213, 215, .22); }
+.status-dot { background: var(--tech-lime); box-shadow: 0 0 0 4px rgba(184, 239, 145, .12), 0 0 14px rgba(184, 239, 145, .6); }
+
+.mainline { display: block; }
+.mainline-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(330px, .85fr);
+  gap: clamp(28px, 5vw, 90px);
+  min-height: 550px;
+  padding: clamp(44px, 7vw, 88px) clamp(26px, 6vw, 90px);
+  overflow: hidden;
+  border: 1px solid rgba(130, 224, 224, .23);
+  border-radius: 28px;
+  background: linear-gradient(120deg, rgba(9, 34, 49, .94), rgba(6, 17, 29, .82) 55%, rgba(26, 26, 61, .86));
+  box-shadow: 0 30px 100px rgba(0, 0, 0, .23), inset 0 1px rgba(255,255,255,.06);
+}
+.mainline-hero::after { position: absolute; inset: 0; background: linear-gradient(105deg, transparent 0 44%, rgba(116, 228, 229, .06) 44.1%, transparent 55%), radial-gradient(circle at 78% 50%, rgba(104, 174, 247, .15), transparent 19rem); content: ""; pointer-events: none; }
+.hero-copy, .hero-console { position: relative; z-index: 2; }
+.hero-kicker { display: flex; align-items: center; gap: 9px; margin: 0 0 18px; color: var(--tech-cyan); font: 800 11px/1.2 Consolas, "Microsoft YaHei", monospace; letter-spacing: 1.5px; }
+.signal-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--tech-lime); box-shadow: 0 0 0 4px rgba(184, 239, 145, .12), 0 0 15px var(--tech-lime); }
+.hero-copy h2 { max-width: 760px; color: #f1fbf9; font-size: clamp(34px, 5vw, 70px); line-height: 1.09; letter-spacing: -.055em; }
+.hero-copy h2 span { color: var(--tech-cyan); text-shadow: 0 0 32px rgba(116, 228, 229, .25); }
+.hero-lead { max-width: 680px; margin-top: 24px; color: #b8cdd1; font-size: clamp(14px, 1.6vw, 17px); line-height: 1.9; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.hero-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 43px; padding: 10px 17px; border: 1px solid rgba(116, 228, 229, .36); border-radius: 8px; color: var(--tech-text); font-size: 13px; font-weight: 800; text-decoration: none; transition: .22s ease; }
+.hero-button:hover { transform: translateY(-3px); border-color: var(--tech-cyan); box-shadow: 0 10px 24px rgba(0, 0, 0, .2), 0 0 25px rgba(116, 228, 229, .1); }
+.hero-button.primary { color: #07131f; background: linear-gradient(100deg, var(--tech-cyan), var(--tech-lime)); border-color: transparent; }
+.hero-button.ghost { background: rgba(255,255,255,.04); }
+.hero-proof { display: flex; align-items: center; gap: 13px; margin-top: 50px; color: #b7cccf; }
+.hero-proof div { display: grid; gap: 4px; }
+.hero-proof strong { color: var(--tech-cyan); font: 700 15px Consolas, monospace; }
+.hero-proof span { font-size: 11px; }
+.hero-proof i { width: 42px; height: 1px; background: linear-gradient(90deg, var(--tech-cyan), transparent); }
+.hero-orbit { position: absolute; z-index: 1; border: 1px solid rgba(116, 228, 229, .22); border-radius: 50%; pointer-events: none; animation: orbit-drift 14s ease-in-out infinite; }
+.hero-orbit-one { right: -110px; top: -210px; width: 570px; height: 570px; }
+.hero-orbit-two { right: 70px; bottom: -330px; width: 530px; height: 530px; border-color: rgba(104, 174, 247, .2); animation-delay: -5s; }
+.hero-grid-glow { position: absolute; right: 25%; bottom: -130px; width: 440px; height: 280px; opacity: .45; background: radial-gradient(ellipse, rgba(116, 228, 229, .18), transparent 68%); filter: blur(18px); pointer-events: none; }
+@keyframes orbit-drift { 50% { transform: translate(15px, -12px) rotate(6deg); opacity: .72; } }
+
+.hero-console { align-self: center; max-width: 430px; margin-left: auto; transform: rotate(2deg); border: 1px solid rgba(116, 228, 229, .32); border-radius: 13px; background: rgba(4, 13, 22, .78); box-shadow: 0 25px 55px rgba(0,0,0,.36), 0 0 60px rgba(70, 185, 211, .1); animation: console-float 6s ease-in-out infinite; }
+.console-top { display: flex; align-items: center; justify-content: space-between; padding: 12px 15px; border-bottom: 1px solid rgba(116, 228, 229, .16); color: #9cb9bf; font: 11px Consolas, monospace; }
+.console-top > span { display: flex; gap: 5px; }
+.console-top i { width: 7px; height: 7px; border-radius: 50%; background: #e8755e; }
+.console-top i:nth-child(2) { background: #f4c95d; }.console-top i:nth-child(3) { background: #78d99a; }
+.console-top em { color: var(--tech-lime); font-style: normal; font-size: 9px; letter-spacing: 1px; }
+.console-body { padding: 24px 22px 20px; font: 13px/2 Consolas, "Microsoft YaHei", monospace; }
+.console-body p { color: #cfe0df; }.console-muted { color: #5e7f89; }.console-accent { color: var(--tech-cyan); }.console-comment { color: #668a85; }.console-green { color: var(--tech-lime); }
+.console-flow { display: flex; align-items: center; gap: 11px; margin: 17px 0; }
+.console-flow span { width: 16px; height: 16px; border: 2px solid var(--tech-cyan); border-radius: 50%; box-shadow: 0 0 15px rgba(116, 228, 229, .6); animation: flow-pulse 1.7s ease-in-out infinite; }
+.console-flow span:nth-child(2) { animation-delay: .2s; }.console-flow span:nth-child(3) { animation-delay: .4s; }.console-flow span:nth-child(4) { animation-delay: .6s; }
+.console-flow b { color: var(--tech-lime); font-size: 20px; font-weight: 400; }
+.console-status { margin-top: 22px; padding-top: 13px; border-top: 1px solid rgba(116, 228, 229, .13); color: #8faeb3; font-size: 11px; }
+@keyframes console-float { 50% { transform: rotate(-1deg) translateY(-9px); } }
+@keyframes flow-pulse { 50% { background: var(--tech-cyan); transform: scale(1.22); } }
+
+.story-nav { position: sticky; top: 12px; z-index: 10; display: flex; flex-wrap: wrap; gap: 7px; margin: 20px 0 4px; padding: 9px; border: 1px solid rgba(116, 228, 229, .15); border-radius: 12px; background: rgba(5, 18, 29, .78); backdrop-filter: blur(14px); box-shadow: 0 12px 25px rgba(0,0,0,.14); }
+.story-nav a { padding: 8px 12px; border-radius: 7px; color: #a5c5c7; font-size: 12px; text-decoration: none; transition: .2s ease; }
+.story-nav a:hover { color: #06131e; background: var(--tech-cyan); }
+.story-section { position: relative; margin-top: 82px; scroll-margin-top: 86px; }
+.section-intro { max-width: 760px; }.section-intro h2, .video-copy h2 { color: var(--tech-text); font-size: clamp(28px, 4vw, 48px); line-height: 1.18; letter-spacing: -.04em; }.section-intro > p:last-child, .split-intro > p { margin-top: 17px; color: var(--tech-muted); font-size: 15px; line-height: 1.8; }
+.split-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, .72fr); align-items: end; gap: 50px; max-width: 100%; }.split-intro > p { margin: 0; }
+.concept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 34px; }.concept-card, .learning-cards article, .lab-launch-card { position: relative; overflow: hidden; border: 1px solid var(--tech-line); border-radius: 14px; background: linear-gradient(140deg, rgba(16, 44, 58, .86), rgba(7, 22, 35, .74)); box-shadow: 0 18px 34px rgba(0,0,0,.12); }.concept-card { min-height: 210px; padding: 25px; }.concept-card::before, .learning-cards article::before { position: absolute; right: -30px; top: -38px; width: 120px; height: 120px; border: 1px solid rgba(116, 228, 229, .15); border-radius: 50%; content: ""; }.concept-index { color: var(--tech-lime); font: 800 12px Consolas, monospace; }.concept-card h3 { margin-top: 43px; color: var(--tech-text); font-size: 23px; }.concept-card p { margin-top: 10px; color: var(--tech-muted); font-size: 13px; line-height: 1.7; }.concept-line { width: 50px; height: 2px; margin-top: 20px; background: linear-gradient(90deg, var(--tech-cyan), transparent); }
+.process-track { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; align-items: stretch; gap: 13px; margin-top: 35px; }.process-track article { padding: 22px 18px; border-top: 2px solid var(--tech-cyan); border-radius: 10px; background: rgba(10, 34, 48, .7); }.process-track article span { color: var(--tech-lime); font: 800 12px Consolas, monospace; }.process-track h3 { margin-top: 28px; color: var(--tech-text); font-size: 17px; }.process-track p { margin-top: 8px; color: var(--tech-muted); font-size: 12px; line-height: 1.65; }.process-arrow { align-self: center; color: var(--tech-cyan); font-size: 23px; }
+.learning-layout { display: grid; grid-template-columns: 62px 1fr; gap: 24px; margin-top: 38px; }.learning-rail { display: flex; align-items: center; flex-direction: column; padding-top: 12px; }.rail-node { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid rgba(116,228,229,.25); border-radius: 50%; color: #6b8e98; font: 700 11px Consolas, monospace; }.rail-node.is-done { color: var(--tech-bg); background: var(--tech-lime); border-color: var(--tech-lime); }.rail-node.is-active { color: var(--tech-bg); background: var(--tech-cyan); border-color: var(--tech-cyan); box-shadow: 0 0 22px rgba(116,228,229,.45); }.learning-rail i { width: 1px; flex: 1; min-height: 35px; background: linear-gradient(var(--tech-cyan), rgba(116,228,229,.12)); }.learning-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }.learning-cards article { min-height: 170px; padding: 22px; }.learning-cards article.highlight-card { border-color: rgba(116,228,229,.58); box-shadow: 0 0 35px rgba(116,228,229,.09); }.level-tag { display: inline-block; padding: 4px 8px; border: 1px solid rgba(184,239,145,.3); border-radius: 99px; color: var(--tech-lime); font: 800 10px Consolas, "Microsoft YaHei", monospace; }.learning-cards h3 { margin-top: 26px; color: var(--tech-text); font-size: 18px; }.learning-cards p { margin-top: 9px; color: var(--tech-muted); font-size: 13px; line-height: 1.7; }.skill-list { display: flex; flex-wrap: wrap; gap: 7px; }.skill-list b { padding: 5px 8px; color: #bfe6e3; background: rgba(116,228,229,.1); border-radius: 5px; font-size: 11px; }
+.lab-launch-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 35px; }.lab-launch-card { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; padding: 20px; color: var(--tech-text); text-decoration: none; transition: .22s ease; }.lab-launch-card:hover { transform: translateY(-5px); border-color: var(--tech-cyan); box-shadow: 0 18px 35px rgba(0,0,0,.2), 0 0 30px rgba(116,228,229,.08); }.lab-number { color: var(--tech-lime); font: 800 13px Consolas, monospace; }.lab-launch-card h3 { font-size: 17px; }.lab-launch-card p { margin-top: 6px; color: var(--tech-muted); font-size: 12px; }.lab-launch-card > strong { color: var(--tech-cyan); font-size: 11px; white-space: nowrap; }
+
+.demo-tabs { position: relative; margin-top: 76px; scroll-margin-top: 80px; }.demo-tab { color: #97b0b3; border-color: rgba(116, 228, 229, .2); background: rgba(7, 22, 35, .72); }.demo-tab:hover { color: var(--tech-text); border-color: rgba(116,228,229,.45); background: rgba(16,43,57,.8); }.demo-tab.is-active { color: #0b2029; background: linear-gradient(120deg, var(--tech-cyan), #d0f08f); border-color: transparent; box-shadow: 0 10px 25px rgba(0,0,0,.22); }.demo-tab.is-active .tab-index { color: #0b5a5c; }.demo-tab small { color: inherit; opacity: .7; }
+.demo-view { scroll-margin-top: 80px; }.control-strip, .stage-panel, .code-panel { border-color: #cfddd6; }.stage-panel, .code-panel, .control-strip { box-shadow: 0 18px 45px rgba(0,0,0,.18); }
+.video-section { display: grid; grid-template-columns: minmax(260px, .7fr) minmax(0, 1.3fr); gap: 38px; align-items: center; margin-top: 92px; padding: 30px; scroll-margin-top: 86px; border: 1px solid rgba(116,228,229,.25); border-radius: 18px; background: linear-gradient(135deg, rgba(11, 35, 48, .9), rgba(8, 19, 31, .9)); }.video-copy p:not(.hero-kicker) { margin: 18px 0 25px; color: var(--tech-muted); font-size: 14px; line-height: 1.8; }.video-frame { overflow: hidden; border: 1px solid rgba(116,228,229,.28); border-radius: 12px; background: #02070c; box-shadow: 0 16px 40px rgba(0,0,0,.25); }.video-frame video { display: block; width: 100%; max-height: 520px; background: #02070c; }
+.return-mainline { position: fixed; right: 22px; bottom: 22px; z-index: 20; display: inline-flex; align-items: center; gap: 7px; padding: 10px 13px; color: #06151e; background: linear-gradient(100deg, var(--tech-cyan), var(--tech-lime)); border-radius: 999px; box-shadow: 0 10px 28px rgba(0,0,0,.28), 0 0 20px rgba(116,228,229,.2); font-size: 11px; font-weight: 900; text-decoration: none; transition: .2s ease; }.return-mainline:hover { transform: translateY(-3px); }
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }.reveal.is-visible { opacity: 1; transform: none; }
+
+@media (max-width: 900px) {
+  .app-shell { width: calc(100vw - 28px); }
+  .mainline-hero { grid-template-columns: 1fr; min-height: 0; padding: 44px 27px; }.hero-console { width: min(100%, 430px); margin: 15px 0 0; }.hero-proof { margin-top: 35px; }.split-intro, .video-section { grid-template-columns: 1fr; gap: 22px; }.concept-grid, .lab-launch-grid { grid-template-columns: 1fr; }.process-track { grid-template-columns: 1fr 1fr; }.process-arrow { display: none; }.learning-cards { grid-template-columns: 1fr; }.video-section { padding: 22px; }
+}
+@media (max-width: 640px) {
+  .app-shell { width: calc(100vw - 18px); padding-top: 16px; }.mainline-hero { border-radius: 18px; padding: 35px 19px; }.hero-copy h2 { font-size: 34px; }.hero-proof { gap: 7px; }.hero-proof i { width: 20px; }.story-nav { top: 7px; }.story-nav a { flex: 1 1 auto; text-align: center; padding: 7px 8px; font-size: 10px; }.story-section { margin-top: 60px; }.process-track { grid-template-columns: 1fr; }.learning-layout { grid-template-columns: 40px 1fr; gap: 13px; }.lab-launch-card { grid-template-columns: auto 1fr; }.lab-launch-card > strong { grid-column: 2; }.return-mainline { right: 12px; bottom: 12px; padding: 9px 11px; }.return-mainline span { display: none; }
+}
+
+
+/* Projection-first narrative. Algorithm diagrams retain their light, high-contrast workspace. */
+:root { --tech-bg: #060916; --tech-cyan: #67e8f9; --tech-lime: #c1b1ff; --tech-text: #eef5ff; --tech-muted: #b7c4db; --tech-line: #263652; }
+html { scroll-behavior: smooth; }
+body { background: radial-gradient(ellipse at 90% 8%, #17254b 0, transparent 28%), radial-gradient(ellipse at 0 40%, #0d1e35 0, transparent 30%), #060916; }
+.app-shell { width: min(1500px, calc(100% - 64px)); padding-top: 24px; }
+.topbar { padding: 0 0 24px; gap: 18px; flex-wrap: wrap; }
+.brand-block { min-width: 0; }
+.brand-mark { width: 52px; height: 52px; flex: 0 0 52px; border-radius: 12px; background: #111c34; box-shadow: 0 0 24px #67e8f91a; }
+.brand-block h1 { font-size: clamp(18px, 2vw, 24px); letter-spacing: 0; overflow-wrap: anywhere; }
+.eyebrow { font-size: 12px; }
+.offline-badge { color: #b7c4db; border-color: #263652; background: transparent; font-size: 14px; }
+.mainline-hero { min-height: 630px; padding: clamp(30px, 4vw, 64px); gap: 32px; grid-template-columns: 1fr 1fr; border-radius: 12px; background: radial-gradient(ellipse at 65% 100%, #15345280, transparent 55%), linear-gradient(120deg,#091325,#111731); }
+.mainline-hero::after { background: linear-gradient(120deg,transparent 50%,#8293ff08 50%,transparent 70%); }
+.mainline-hero.reveal { opacity: 1; transform: none; }
+.hero-network { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .78; }
+.hero-copy, .hero-console { position: relative; z-index: 2; }
+.hero-signal { display: flex; align-items: center; gap: 12px; max-width: 470px; margin: 0 0 24px; color: #bfdaef; font-size: 14px; }
+.hero-signal span { padding: 8px 10px; white-space: nowrap; background: #10233be8; border: 1px solid #34526b; border-radius: 5px; animation: signal-node 6s ease-in-out infinite; }
+.hero-signal span:nth-of-type(2) { animation-delay: 1.5s; }
+.hero-signal span:nth-of-type(3) { animation-delay: 3s; }
+.hero-signal i { flex: 1; height: 2px; min-width: 20px; position: relative; overflow: hidden; background: #34526b; }
+.hero-signal i::after { content: ''; position: absolute; width: 22px; height: 2px; background: linear-gradient(90deg,transparent,#87f2ff); animation: signal-travel 6s linear infinite; }
+.hero-signal i:nth-of-type(2)::after { animation-delay: 1.5s; }
+@keyframes signal-travel { 0% { left: -22px; opacity: 0; } 5% { opacity: 1; } 25% { left: 100%; opacity: 1; } 26%,100% { left: 100%; opacity: 0; } }
+@keyframes signal-node { 0%,27%,100% { border-color: #34526b; color: #bfdaef; box-shadow: none; } 8%,20% { border-color: #67e8f9; color: #ecfcff; box-shadow: 0 0 14px #67e8f922; } }
+.hero-copy { align-self: center; }
+.hero-kicker { font-size: 14px; letter-spacing: 1.6px; line-height: 1.5; }
+.hero-copy h2 { font-size: clamp(34px, 4.1vw, 62px); line-height: 1.3; letter-spacing: -.025em; }
+.hero-copy h2 span { background: linear-gradient(95deg,#67e8f9,#acb4ff); color: transparent; background-clip: text; text-shadow: none; }
+.hero-lead { color: #c5d2e8; font-size: clamp(16px,1.5vw,20px); line-height: 1.85; }
+.ai-names { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; margin: 25px 0 24px; color: #b9c7e4; font-size: 17px; }
+.ai-names small { display: block; font-size: 12px; color: #8298bc; }
+.hero-button { min-height: 48px; font-size: 16px; border-radius: 6px; }
+.hero-button.primary { background: #67e8f9; }
+.hero-proof { margin-top: 32px; }
+.hero-proof span { font-size: 14px; }
+.hero-orbit-one { width: 700px; height: 700px; right: -400px; top: -340px; opacity: .35; animation-duration: 20s; }
+.hero-console.mission-console { width: 100%; max-width: 650px; transform: none; animation: none; border-radius: 10px; background: #071020e8; box-shadow: 0 25px 60px #0005; overflow: hidden; }
+.console-top { padding: 16px 20px; gap: 16px; font-size: 13px; }
+.console-top em { font-size: 12px; color: #91a6c5; letter-spacing: 0; }
+.mission-tabs { display: grid; grid-template-columns: repeat(4,1fr); border-bottom: 1px solid #263652; }
+.mission-tabs button { padding: 14px 4px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: #9eb3d3; font-size: 14px; }
+.mission-tabs button.is-active { border-bottom-color: #67e8f9; background: #67e8f911; color: #67e8f9; }
+.mission-body { padding: 26px; min-height: 365px; }
+.mission-level { color: #b8a6ff; font: 14px Consolas,"Microsoft YaHei",monospace; }
+.mission-body h3 { margin: 16px 0 20px; font-size: clamp(19px,1.8vw,26px); color: #f3f7ff; line-height: 1.5; }
+.mission-result { min-height: 140px; }
+.sqrt-preview { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 22px; }
+.sqrt-preview > span { grid-row: span 2; color: #67e8f9; font: 54px Consolas,monospace; }
+.sqrt-preview strong { color: #fff; font: 34px Consolas,monospace; }
+.sqrt-preview p { color: #a8bfdc; font-size: 16px; line-height: 1.8; }
+.mission-question { margin-top: 22px; padding-top: 16px; border-top: 1px solid #263652; color: #bdcce2; font-size: 15px; line-height: 1.75; }
+.mission-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px 20px; border-top: 1px solid #263652; color: #8da4c7; font-size: 13px; }
+.mission-footer a { color: #67e8f9; text-decoration: none; }
+.mission-body.is-changing { animation: mission-in .42s ease both; }
+.mainline-hero::before { position: absolute; inset: 0; content: ""; pointer-events: none; opacity: .17; background-image: linear-gradient(#67e8f924 1px,transparent 1px),linear-gradient(90deg,#67e8f924 1px,transparent 1px); background-size: 64px 64px; mask-image: linear-gradient(90deg,transparent 10%,#000 100%); }
+.mission-body { position: relative; overflow: hidden; }
+.mission-body.is-changing::after { position: absolute; top: 0; left: 0; right: 0; height: 80px; content: ""; pointer-events: none; background: linear-gradient(transparent,#67e8f90a); border-bottom: 1px solid #67e8f944; animation: data-scan .75s ease-out both; }
+@keyframes data-scan { from { transform: translateY(-80px); opacity: .7; } to { transform: translateY(440px); opacity: 0; } }
+.achievements-section.is-visible .athlete-grid article { animation: mission-in .55s ease both; }
+.achievements-section.is-visible .athlete-grid article:nth-child(2) { animation-delay: .08s; }
+.achievements-section.is-visible .athlete-grid article:nth-child(3) { animation-delay: .16s; }
+.achievements-section.is-visible .athlete-grid article:nth-child(4) { animation-delay: .24s; }
+@keyframes mission-in { from { opacity: .3; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.topbar-tools { display: flex; align-items: center; gap: 12px; }
+.motion-toggle { padding: 9px 12px; border: 1px solid #263652; border-radius: 5px; background: #111c30; color: #c1d0e8; font-size: 14px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #67e8f9; outline-offset: 4px; }
+.mission-table { width: 100%; border-collapse: collapse; font-size: 16px; color: #cfddf1; }
+.mission-table td, .mission-table th { padding: 10px 6px; border-bottom: 1px solid #263652; text-align: left; }
+.mission-table th { color: #67e8f9; font-size: 14px; }
+.mission-table tbody tr { animation: mission-in .4s ease both; }
+.mission-table tbody tr:nth-child(2) { animation-delay: .1s; }
+.mission-table tbody tr:nth-child(3) { animation-delay: .2s; }
+.mission-code { margin: 0; color: #c8edff; font: 16px/1.7 Consolas,monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.mission-code span { color: #859cbc; font-size: 14px; }
+.mission-output { margin-top: 12px; color: #c3d5ee; font-size: 16px; }
+.mission-output b { color: #67e8f9; }
+.mission-challenge { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px 24px; }
+.mission-challenge > span { grid-column: span 2; color: #67e8f9; font-size: 14px; }
+.mission-challenge strong { font-size: 30px; line-height: 1.5; color: #f1f6ff; }
+.mission-challenge p { color: #acc3e1; font-size: 16px; line-height: 1.8; }
+.story-nav { top: 8px; border-radius: 7px; background: #090f20f0; padding: 8px; gap: 2px; }
+.story-nav a { font-size: 14px; padding: 10px 14px; border-radius: 4px; color: #c1cee3; }
+.story-nav a.is-current { background: #67e8f91a; color: #67e8f9; box-shadow: inset 0 -2px #67e8f9; }
+.story-section { margin-top: 100px; padding: 0 12px; scroll-margin-top: 92px; }
+.section-intro { max-width: 920px; }
+.section-intro h2, .video-copy h2 { font-size: clamp(30px,3.2vw,48px); line-height: 1.35; letter-spacing: -.02em; }
+.section-intro > p:last-child, .split-intro > p { font-size: 19px; line-height: 1.9; color: #bbc9df; }
+.split-intro { gap: 40px; }
+.computation-flow { margin-top: 36px; padding: 24px 0; display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; align-items: center; gap: 18px; border-top: 1px solid #263652; border-bottom: 1px solid #263652; }
+.computation-flow div { padding: 8px 12px; }
+.computation-flow span { display: block; font-size: 14px; color: #94acca; }
+.computation-flow strong { display: block; margin-top: 12px; color: #edf5ff; font-size: 21px; }
+.computation-flow i { font-style: normal; color: #67e8f9; animation: computation-signal 3s ease-in-out infinite; }
+.computation-flow i:nth-of-type(2) { animation-delay: 1s; }
+.computation-flow i:nth-of-type(3) { animation-delay: 2s; }
+@keyframes computation-signal { 0%,80%,100% { opacity: .35; } 30% { opacity: 1; text-shadow: 0 0 18px #67e8f9; } }
+.concept-card { border-radius: 6px; background: #0d182b; min-height: 190px; padding: 24px 28px; }
+.concept-card::before, .learning-cards article::before { display: none; }
+.concept-card h3 { margin: 20px 0 10px; font-size: 26px; }
+.concept-card p { font-size: 17px; line-height: 1.8; }
+.concept-index { font-size: 14px; }
+.story-bridge { margin-top: 34px; padding: 18px 22px; color: #d8e8fa; font-size: 19px; line-height: 1.8; border-left: 3px solid #67e8f9; background: linear-gradient(90deg,#67e8f90d,transparent); }
+.teacher-note { margin-top: 24px; padding: 16px 20px; color: #b3c4de; border: 1px solid #263652; border-radius: 6px; background: #0b1528; font-size: 15px; line-height: 1.9; }
+.teacher-note summary { cursor: pointer; color: #cbddf7; font-size: 16px; }
+.teacher-note p { margin-top: 16px; }
+.note-links { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 18px; }
+.note-links a, .source-line a { color: #92dbea; text-underline-offset: 4px; }
+.source-line { margin-top: 22px; color: #8fa7c8; font-size: 14px; line-height: 1.9; }
+.olympiad-line { display: grid; grid-template-columns: repeat(5,1fr); margin-top: 38px; border-top: 1px solid #263652; border-bottom: 1px solid #263652; }
+.olympiad-line article { padding: 26px; border-right: 1px solid #263652; }
+.olympiad-line article:last-child { border-right: 0; }
+.olympiad-line span { font: 23px Consolas,monospace; color: #8da6cc; }
+.olympiad-line h3 { color: #eaf2ff; font-size: 24px; margin: 20px 0 12px; }
+.olympiad-line p { color: #a7bad7; font-size: 16px; }
+.olympiad-line .featured { background: linear-gradient(145deg,#17344b,#121c36); box-shadow: inset 0 3px #67e8f9; }
+.olympiad-line .featured span, .olympiad-line .featured h3 { color: #67e8f9; }
+.contest-names { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 24px; color: #c3d2e8; font-size: 17px; }
+.contest-names b { color: #67e8f9; margin-right: 12px; font: 24px Consolas,monospace; }
+.contest-names > span { grid-column: span 2; color: #9eb3d1; font-size: 15px; }
+.subsection-title { font-size: 24px; color: #eef5ff; margin: 44px 0 20px; }
+.process-track { margin-top: 0; gap: 14px; }
+.process-track article { border-radius: 4px; background: #0d182b; padding: 24px; }
+.process-track article span { font-size: 14px; }
+.process-track h3 { font-size: 22px; margin: 22px 0 10px; }
+.process-track p { font-size: 16px; line-height: 1.8; }
+.judge-demo { display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 30px; padding: 28px; margin-top: 26px; background: #0b1528; border: 1px solid #263652; border-radius: 6px; }
+.judge-demo h3 { margin: 8px 0 10px; font-size: 23px; color: #eef5ff; }
+.judge-demo p { color: #afc1db; font-size: 16px; line-height: 1.8; }
+.judge-result { color: #8ca5c8; font-size: 17px; padding-left: 20px; border-left: 2px solid #263652; }
+.judge-result strong { display: block; font-size: 23px; margin-bottom: 8px; }
+.judge-result.wrong { color: #ffa39b; border-color: #fa8e86; }
+.judge-result.slow { color: #f6d384; border-color: #f6d384; }
+.judge-result.accepted { color: #86e3cb; border-color: #86e3cb; }
+.support-history { margin-top: 36px; }
+.support-history article { display: grid; grid-template-columns: 180px 1fr; align-items: center; gap: 32px; padding: 30px 0; border-top: 1px solid #263652; }
+.support-history article:last-child { border-bottom: 1px solid #263652; }
+.history-year { color: #a7b6ff; font: 52px/1 Consolas,monospace; }
+.history-year small { font-size: 28px; }
+.support-history h3 { font-size: 25px; margin: 0 0 12px; color: #edf4ff; }
+.support-history p { max-width: 950px; font-size: 18px; color: #b3c4dd; line-height: 1.9; }
+.growth-layout { margin-top: 36px; border: 1px solid #314367; border-radius: 9px; overflow: hidden; background: linear-gradient(120deg,#0b1a30,#11182d); }
+.growth-track { display: grid; grid-template-columns: repeat(6,1fr); border-bottom: 1px solid #263652; }
+.growth-track button { min-width: 0; padding: 25px 12px; border: 0; border-right: 1px solid #263652; background: transparent; color: #96accd; text-align: left; }
+.growth-track button:last-child { border-right: 0; }
+.growth-track span { display: block; color: #6e89af; font: 20px Consolas,monospace; }
+.growth-track strong { display: block; margin-top: 24px; color: #bdcce4; font-size: 19px; }
+.growth-track small { display: block; margin-top: 9px; font-size: 14px; }
+.growth-track button.is-active { background: #67e8f912; box-shadow: inset 0 -3px #67e8f9; }
+.growth-track button.is-active span, .growth-track button.is-active strong { color: #67e8f9; }
+.growth-track button.is-passed span { color: #bda9ff; }
+.growth-detail { display: grid; grid-template-columns: 1fr auto; gap: 10px 40px; padding: 36px; min-height: 245px; align-content: center; }
+.growth-detail > span, .growth-detail h3, .growth-detail p { grid-column: 1; }
+.growth-detail h3 { color: #f1f6ff; font-size: 30px; margin: 8px 0 4px; }
+.growth-detail p { color: #b7cae5; font-size: 18px; line-height: 1.85; }
+.growth-detail button { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+.growth-detail.is-changing, .judge-result.is-changing { animation: mission-in .4s ease both; }
+.route-disclaimer { color: #96aac8; font-size: 14px; line-height: 1.8; margin-top: 18px; }
+.achievement-header { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 40px; }
+.medal-total { display: flex; align-items: center; gap: 20px; white-space: nowrap; }
+.medal-total strong { color: #f8d287; font: 110px/1 Consolas,monospace; }
+.medal-total strong:last-child { color: #cbd8ed; }
+.medal-total span { margin-left: 10px; font: 27px "Microsoft YaHei",sans-serif; }
+.medal-total i { font-style: normal; color: #6d87aa; font-size: 36px; }
+.athlete-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-top: 36px; }
+.athlete-grid article { padding: 28px; border: 1px solid #3c3652; border-radius: 6px; background: linear-gradient(145deg,#2d223920,#101a2c); }
+.athlete-grid h3 { color: #f1f5ff; font-size: 30px; margin: 28px 0 12px; }
+.athlete-grid p { font-size: 16px; color: #b7c6df; line-height: 1.8; }
+.medal-label { color: #ffda91; font-size: 16px; }
+.medal-label.silver { color: #d1def2; }
+.peer-results { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 24px; align-items: center; margin-top: 40px; padding: 28px; border: 1px solid #263652; border-radius: 6px; background: #0b1528; }
+.peer-results h3 { margin: 0 0 12px; color: #eaf3ff; font-size: 25px; }
+.peer-results p { color: #adc0dc; font-size: 16px; line-height: 1.8; }
+.peer-results > div:not(:first-child) { border-left: 1px solid #263652; padding-left: 26px; }
+.peer-results span { font-size: 14px; color: #9fb4d3; }
+.peer-results strong { display: block; margin-top: 18px; color: #e4eeff; font-size: 24px; }
+.peer-results b { display: block; margin-top: 12px; font: 32px Consolas,"Microsoft YaHei",monospace; color: #67e8f9; }
+.opportunity-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 36px; }
+.opportunity-grid article { display: flex; flex-direction: column; align-items: flex-start; padding: 28px; border: 1px solid #35496c; border-radius: 6px; background: linear-gradient(150deg,#15243b,#0d1425); }
+.opportunity-index { color: #aeb1ff; font: 15px Consolas,"Microsoft YaHei",monospace; }
+.opportunity-grid h3 { margin: 24px 0 22px; color: #f1f6ff; font-size: 28px; line-height: 1.5; }
+.opportunity-grid p { margin-bottom: 16px; color: #bbcae2; font-size: 17px; line-height: 1.85; }
+.opportunity-grid p.opportunity-condition { padding: 12px 0; border-top: 1px solid #314362; border-bottom: 1px solid #314362; color: #88e4f2; font-size: 17px; font-weight: 700; }
+.opportunity-grid p.opportunity-boundary { color: #e7d6b8; font-size: 15px; }
+.opportunity-grid .note-links { margin-top: auto; padding-top: 12px; font-size: 14px; }
+.learning-cards article { padding: 28px; border-radius: 6px; }
+.learning-cards h3 { font-size: 25px; margin-top: 22px; }
+.learning-cards p { font-size: 18px; line-height: 1.9; }
+.level-tag, .skill-list b { font-size: 14px; }
+.lab-launch-card { padding: 28px; border-radius: 6px; }
+.lab-launch-card h3 { font-size: 25px; }
+.lab-launch-card p, .lab-launch-card > strong { font-size: 16px; }
+.lab-number { font-size: 20px; }
+.demo-tabs { margin-top: 40px; }
+.newton-svg { height: clamp(320px, 53vh, 560px); min-height: 0; }
+.playback-controls .control-button { font-size: 14px; min-height: 38px; }
+.playback-label, .speed-control { font-size: 13px; }
+.step-explanation { font-size: 15px; }
+.metric span { font-size: 13px; }
+.metric strong { font-size: 18px; }
+.experiment-recap { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 40px; margin-top: 24px; padding: 28px; border: 1px solid #314767; border-radius: 6px; background: #0d1930; scroll-margin-top: 30px; }
+.experiment-recap h3 { color: #eef5ff; font-size: 26px; margin: 0 0 12px; }
+.experiment-recap p:not(.hero-kicker) { color: #b9cce5; font-size: 17px; line-height: 1.8; }
+.recap-line { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 30px; }
+.recap-line span { color: #a7dbe9; font-size: 19px; padding-right: 18px; border-right: 1px solid #314767; }
+.recap-line span:last-child { border-right: 0; }
+.lab-recap > a { margin-top: 24px; }
+.video-section { grid-template-columns: 1fr; padding: 36px; border-radius: 10px; margin-top: 80px; }
+.video-copy { display: grid; grid-template-columns: 1fr auto; gap: 12px 30px; }
+.video-copy > .hero-kicker, .video-copy h2, .video-copy p { grid-column: 1; }
+.video-copy p:not(.hero-kicker) { margin: 6px 0 0; font-size: 18px; }
+.video-copy a { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+.video-frame video { width: 100%; aspect-ratio: 16 / 9; max-height: min(740px,65vh); object-fit: contain; }
+.video-caption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; color: #adc2df; font-size: 14px; background: #0b1528; }
+.video-caption a { color: #8fe1f0; }
+.video-retry { color: #b4dbea; border: 1px solid #314767; border-radius: 4px; padding: 7px 10px; background: transparent; font-size: 14px; }
+.site-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-top: 50px; padding: 24px 0 60px; border-top: 1px solid #263652; color: #96adce; font-size: 14px; line-height: 1.8; }
+.site-footer a { color: #67e8f9; }
+.return-mainline { border-radius: 6px; background: #8ee8f4; font-size: 14px; padding: 12px 16px; }
+.motion-paused *, .motion-paused *::before, .motion-paused *::after { animation: none !important; transition: none !important; }
+.motion-paused .reveal { opacity: 1; transform: none; }
+.motion-paused .hero-signal i::after { display: none; }
+@media (max-width:900px) { .topbar-tools .offline-badge { display: none; } }
+@media (max-width:640px) {
+  .brand-mark { width: 46px; height: 46px; flex-basis: 46px; }
+  .topbar-tools { align-self: flex-end; }
+  .hero-signal { gap: 7px; font-size: 12px; }
+  .hero-signal span { padding: 7px; }
+  .hero-signal i { min-width: 12px; }
+}
+@media (prefers-reduced-motion:reduce) { .hero-signal i::after { display: none; } }
+@media (max-width:1150px) { .growth-track strong { font-size: 16px; } .achievement-header { grid-template-columns: 1fr; gap: 24px; } .medal-total strong { font-size: 80px; } .judge-demo { grid-template-columns: 1fr 1fr; } .judge-demo button { grid-column: span 2; justify-self: start; } .opportunity-grid h3 { font-size: 24px; } .opportunity-grid article { padding: 22px; } .computation-flow { gap: 8px; } .computation-flow strong { font-size: 17px; } }
+@media (max-width:900px) { .story-section { margin-top: 70px; padding: 0; } .section-intro > p:last-child, .split-intro > p { font-size: 17px; } .olympiad-line { grid-template-columns: repeat(3,1fr); } .olympiad-line article { border-bottom: 1px solid #263652; } .contest-names { grid-template-columns: 1fr; } .contest-names > span { grid-column: 1; } .process-track { grid-template-columns: 1fr 1fr; } .growth-track { grid-template-columns: repeat(3,1fr); } .growth-track button { padding: 20px; border-bottom: 1px solid #263652; } .growth-track strong { margin-top: 16px; font-size: 19px; } .growth-detail { grid-template-columns: 1fr; min-height: 300px; } .growth-detail button { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 12px; } .athlete-grid { grid-template-columns: repeat(2,1fr); } .peer-results { grid-template-columns: 1fr 1fr; } .peer-results > div:first-child { grid-column: span 2; } .opportunity-grid { grid-template-columns: 1fr; } .opportunity-grid h3 br { display: none; } .experiment-recap, .video-copy { grid-template-columns: 1fr; } .experiment-recap a, .video-copy a { grid-column: 1; grid-row: auto; justify-self: start; } .computation-flow { grid-template-columns: 1fr auto 1fr; } .computation-flow i:nth-of-type(2) { display: none; } }
+@media (max-width:640px) { .story-nav { position: static; gap: 4px; } .story-nav a { flex: 1 1 24%; padding: 10px 5px; font-size: 13px; } .mission-challenge { grid-template-columns: 1fr; } .mission-challenge > span { grid-column: 1; } .mission-challenge strong { font-size: 25px; } .mission-challenge p { margin-top: 8px; } .mission-body { min-height: 405px; } .hero-proof { gap: 10px; } .hero-proof i { width: 24px; } .concept-card p { font-size: 16px; } .teacher-note { padding: 14px; } .support-history article { grid-template-columns: 90px 1fr; gap: 18px; align-items: start; } .history-year { font-size: 31px; } .history-year small { font-size: 19px; } .support-history h3 { font-size: 21px; } .support-history p { font-size: 16px; } .olympiad-line { grid-template-columns: 1fr 1fr; } .olympiad-line article { padding: 20px; } .olympiad-line article.featured { grid-column: span 2; } .judge-demo { grid-template-columns: 1fr; padding: 20px; } .judge-demo button { grid-column: 1; } .growth-track { grid-template-columns: 1fr 1fr; } .growth-detail { padding: 22px; min-height: 350px; } .growth-detail h3 { font-size: 25px; } .growth-detail p { font-size: 16px; } .athlete-grid article { padding: 20px; } .athlete-grid h3 { font-size: 26px; } .medal-label, .athlete-grid p { font-size: 14px; } .peer-results { padding: 20px; } .peer-results > div:not(:first-child) { padding-left: 12px; } .peer-results strong { font-size: 20px; } .computation-flow strong { font-size: 17px; } .computation-flow div { padding: 6px 0; } .computation-flow span { font-size: 13px; } .process-track { grid-template-columns: 1fr; } .story-bridge { font-size: 17px; padding: 14px 16px; } .learning-cards article { padding: 22px; } .learning-cards p { font-size: 16px; } .lab-launch-card { padding: 22px; } .lab-launch-card h3 { font-size: 21px; } .experiment-recap { padding: 22px; } .video-section { padding: 22px; } .video-caption { flex-wrap: wrap; padding: 12px; } .return-mainline { right: 12px; bottom: 12px; padding: 10px 12px; font-size: 13px; } .return-mainline span { display: inline; } }
+@media (max-width:1000px) { .mainline-hero { grid-template-columns: 1fr; } .hero-console.mission-console { max-width: none; } }
+@media (max-width:640px) { .app-shell { width: calc(100% - 24px); } .offline-badge { display: none; } .mainline-hero { padding: 24px 18px; } .mission-body { padding: 20px; } .console-top { flex-wrap: wrap; } .sqrt-preview strong { font-size: 27px; } .sqrt-preview > span { font-size: 42px; } .mission-footer { flex-wrap: wrap; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Only one classroom experiment is offered. */
+.lab-launch-grid.lab-launch-single { grid-template-columns: minmax(0, 1fr); }
+
+/* Keep the decorative orbit within the opening panel. */
+html { overflow-x: clip; }
+
+/* Presentation-only additions. The original narrative and experiment styles remain intact. */
+.school-wordmark { color: #dbe5f1; font-size: 15px; letter-spacing: .1em; font-weight: 650; }
+.class-cover, .projection-section { position: relative; border: 1px solid #304663; border-radius: 14px; }
+.class-cover, .outcome-lead { display:grid; grid-template-columns:minmax(0, .88fr) minmax(0, 1.12fr); align-items:center; gap:clamp(30px,5vw,84px); }
+.class-cover { padding:clamp(24px,6vw,96px); min-height:min(70vh,760px); background:radial-gradient(ellipse at 100% 100%,#173b52 0%,transparent 64%),#101d30; }
+.cover-school { margin:0 0 25px; color:#a9deed; font-size:clamp(15px,1.45vw,23px); letter-spacing:.15em; font-weight:650; }
+.cover-copy h1, .outcome-lead h2 { margin:0; color:#fbf5e8; font-size:clamp(46px,6.3vw,104px); line-height:1.06; letter-spacing:-.025em; }
+.cover-copy p { margin:28px 0 0; color:#d4dfed; font-size:clamp(17px,1.62vw,25px); line-height:1.55; }
+.cover-shot, .award-shot, .work-pair figure, .cert-card { margin:0; min-width:0; }
+.cover-shot img, .award-shot img { width:100%; height:auto; display:block; border:1px solid #55708a; border-radius:8px; }
+.cover-shot figcaption, .award-shot figcaption { margin-top:10px; color:#bdcce0; font-size:clamp(13px,1.25vw,17px); }
+.work-examples { margin-top:56px; padding-top:30px; border-top:1px solid #49607a; }
+.work-heading h3 { color:#f4eadc; margin:8px 0 24px; font-size:clamp(30px,3vw,48px); }
+.work-pair { display:grid; grid-template-columns:1fr 1fr; gap:clamp(14px,3vw,42px); }
+.work-pair figure { overflow:hidden; background:#182942; border:1px solid #425976; border-radius:9px; }
+.paper-window { height:clamp(245px,34vw,520px); overflow:hidden; background:#e6dcc8; }
+.paper-window img { display:block; width:100%; height:100%; object-fit:cover; }
+.paper-a img { object-position:50% 31%; }
+.paper-b img { object-position:50% 21%; }
+.work-pair figcaption { padding:18px 21px 23px; display:grid; gap:7px; color:#dbe7f2; font-size:clamp(15px,1.35vw,20px); }
+.work-pair figcaption strong { color:#fcf1de; font-size:clamp(20px,2.05vw,32px); }
+.projection-section { margin-top:clamp(32px,6vw,90px); padding:clamp(22px,4.7vw,72px); background:#111d31; scroll-margin-top:80px; }
+.outcome-lead h2 { font-size:clamp(38px,5vw,82px); }
+.outcome-tally { display:flex; flex-wrap:wrap; gap:clamp(16px,3vw,55px); margin-top:26px; }
+.outcome-tally small { display:block; color:#c3d4e5; font-size:clamp(15px,1.3vw,21px); }
+.outcome-tally strong { color:#c1edf1; font-size:clamp(40px,4.7vw,72px); line-height:1.12; }
+.outcome-tally strong span { font-size:.37em; }
+.outcome-note { margin:16px 0 0; color:#b7c7da; font-size:16px; }
+.cert-section h2, .first-round h2 { color:#fbf5e8; font-size:clamp(35px,4.8vw,66px); line-height:1.1; margin:0; }
+.cert-section header p:last-child, .first-intro p:last-child { color:#c9d8e7; font-size:clamp(16px,1.65vw,24px); margin:14px 0 28px; }
+.cert-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(10px,1.5vw,22px); }
+.cert-grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); max-width:1060px; margin-inline:auto; }
+.cert-card img { display:block; width:100%; aspect-ratio: .707; object-fit:contain; background:#17283e; border-radius:4px; }
+.cert-card figcaption { text-align:center; color:#dce9f3; font-size:clamp(13px,1.35vw,19px); margin-top:9px; }
+.cert-group { border-top:1px solid #314862; margin-top:32px; padding-top:18px; scroll-margin-top:80px; }
+.cert-group h3 { color:#fbf5e8; font-size:clamp(24px,2.7vw,38px); margin:0 0 14px; }
+.cert-group h3 span { margin-left:.7em; color:#b8cce4; font-size:.48em; font-weight:500; }
+@media (max-width: 760px) {
+ .class-cover,.outcome-lead,.work-pair { grid-template-columns:minmax(0,1fr); }
+ .class-cover { min-height:0; gap:22px; }
+ .cover-copy p { margin-top:16px; }
+ .cert-grid,.cert-grid-3 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+/* A tall teaching block should be visible immediately when jumped to on a projector. */
+#learning-map.reveal { opacity:1; transform:none; }
+
+
+.policy-dossier{display:grid;gap:27px;margin-top:28px}.policy-row h3{font-size:clamp(22px,2.4vw,38px);margin:0 0 14px;color:#f8ecdc}
+.policy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,26px)}.policy-card{padding:clamp(15px,2vw,27px);border-top:2px solid #7bc6da;background:#14243a;border-radius:4px 4px 9px 9px}
+.policy-card p{margin:0 0 12px;color:#a6deea;font-size:clamp(13px,1.22vw,18px)}.policy-card h4{margin:0 0 12px;font-size:clamp(18px,1.7vw,28px);line-height:1.32}.policy-card h4 a{color:#fcf2e2;text-underline-offset:4px;text-decoration-color:#6a8b9d}.policy-card div,.policy-bridge p{color:#d2e0ed;font-size:clamp(15px,1.35vw,20px);line-height:1.65}
+.policy-bridge{border-left:3px solid #9acdda;background:#182942;margin-top:32px;padding:17px 22px;border-radius:0 6px 6px 0}.policy-bridge strong{font-size:clamp(20px,2vw,29px);color:#fbf1e3}.policy-bridge p{margin:.5em 0 0}.policy-bridge a{color:#bce7f1}
+.class-cover{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.cover-shot img{max-height:565px;object-fit:contain;background:#142338}
+.work-part{margin-top:35px}.work-heading h4{font-size:clamp(26px,2.75vw,44px);margin:6px 0 18px;color:#f4eadc}
+.classroom-strip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(17px,4vw,52px);align-items:center;margin:0;padding:clamp(14px,3vw,35px);border:1px solid #425976;background:#15243b;border-radius:9px}
+.classroom-strip img{width:100%;max-height:330px;object-fit:cover;border-radius:5px}.classroom-strip figcaption{display:grid;gap:12px;color:#d7e4ef;font-size:clamp(16px,1.7vw,24px)}.classroom-strip strong{color:#fcf1de;font-size:clamp(26px,3vw,44px)}
+.paper-turn{position:relative;container-type:size}.paper-turn img{position:absolute;width:100cqh;height:100cqw;max-width:none;top:50%;left:50%;transform:translate(-50%,-50%) rotate(90deg);object-position:36% 50%}
+.paper-full img{object-position:50% 13%}.paper-c img{object-position:50% 70%}.paper-d img{object-position:50% 68%}
+.school-outcomes .outcome-lead{display:block}.outcome-lead h2 br{display:none}.school-outcomes{background:radial-gradient(ellipse at 100% 100%,#17374c 0%,transparent 70%),#111d31}
+.restored-video h2{color:#fbf5e8;font-size:clamp(32px,4.3vw,60px);margin:0 0 24px}.restored-video video{display:block;width:min(100%,1050px);margin:auto;background:#070d17;border-radius:9px;aspect-ratio:16/9}
+@media(max-width:860px){.policy-grid{grid-template-columns:1fr}.class-cover,.classroom-strip{grid-template-columns:1fr}}
+
+
+.training-record {margin-top:36px;border-top:1px solid #425976;padding-top:24px}
+.training-record h4 {font-size:clamp(26px,2.75vw,44px);margin:6px 0 18px;color:#f4eadc}
+.training-record figure {margin:0;min-width:0}
+.training-record img {display:block;width:100%;max-width:1295px;border-radius:8px;background:#f5f7fb}
+.training-record figcaption {font-size:clamp(14px,1.3vw,19px);color:#c4d1e1;margin-top:10px}
+
+/* Projection: the wiring controls sit on light panels. */
+#demo-dfs .control-strip{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:stretch}
+#demo-dfs .strip-heading{min-width:0;display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
+#demo-dfs .strip-heading .section-label,#demo-dfs .maze-panel .panel-heading .section-label{color:#125b60}
+#demo-dfs .strip-note{margin:0;color:#42564e;font-size:14px}
+#demo-dfs #maze-title{color:#15322e;font-size:clamp(20px,1.7vw,30px);overflow-wrap:anywhere}
+#demo-dfs #maze-presets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));min-width:0;max-width:100%;overflow:visible}
+#demo-dfs #maze-presets .preset-button{width:100%;min-width:0;box-sizing:border-box;align-items:flex-start;color:#25443c;padding:9px 10px}
+#demo-dfs #maze-presets .preset-button > span:last-child{min-width:0}
+#demo-dfs #maze-presets .preset-button strong,#demo-dfs #maze-presets .preset-button small{white-space:normal;overflow-wrap:anywhere}
+#demo-dfs #maze-presets .preset-button strong{font-size:14px}
+#demo-dfs #maze-presets .preset-button small{color:#42564e;font-size:12px;line-height:1.45}
+#demo-dfs #maze-presets .preset-button.is-selected{color:#124b43;border-color:#287b71}
+#demo-dfs #maze-presets .preset-number{flex:none}
+@media (max-width:1150px) {#demo-dfs #maze-presets{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:660px) {#demo-dfs #maze-presets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.cover-route{padding:clamp(20px,3vw,45px);background:#0e1c2e;border:1px solid #43627b;border-radius:9px}
+.cover-route .cover-school{margin-bottom:12px}
+.cover-route ol{list-style:none;padding:0;margin:0}
+.cover-route li{display:flex;align-items:center;gap:clamp(12px,2vw,30px);border-top:1px solid #355775;padding:clamp(12px,2vw,27px) 0;color:#fcf1de;font-size:clamp(24px,3vw,52px)}
+.cover-route li span{color:#aadce9;font-size:.54em;font-variant-numeric:tabular-nums}
+.public-work-example{border:1px solid #425976;background:#172842;border-radius:9px;padding:18px 22px;min-width:0}
+.public-work-example h5{margin:0;font-size:clamp(20px,1.75vw,29px);color:#fcf1de}
+.public-work-example p,.public-record,.public-results p{margin:9px 0 0;color:#cfdeea;font-size:clamp(16px,1.4vw,23px);line-height:1.65}
+.public-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px}
+.public-results h3{margin:0;font-size:clamp(24px,2.2vw,35px);color:#fcf1de}
+
+</style>
   </head>
   <body>
     <div class="app-shell">
       <header class="topbar" id="mainline-top">
-        <div class="brand-block">
-          <img class="brand-mark" src="assets/stickman-logo.svg" width="52" height="52" alt="火柴人标志" />
-          <div>
-            <p class="eyebrow">STICKMAN / INFORMATICS</p>
-            <h1>stickman的信息学体验馆</h1>
-          </div>
-        </div>
-        <div class="topbar-tools"><div class="offline-badge">信息学兴趣课</div><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">动态效果：开</button></div>
+        <div class="brand-block"><span class="school-wordmark">西安市航天二中</span></div>
+        <div class="topbar-tools"><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">动态效果：开</button></div>
       </header>
 
-      <main class="mainline" aria-label="stickman的信息学体验馆主线">
-        <section class="mainline-hero reveal" id="mainline-hero">
-          <canvas class="hero-network" id="hero-network" aria-hidden="true"></canvas>
-          <div class="hero-orbit hero-orbit-one" aria-hidden="true"></div>
-          <div class="hero-grid-glow" aria-hidden="true"></div>
-          <div class="hero-copy">
-            <p class="hero-kicker">从一道校园题开始</p>
-            <div class="hero-signal" aria-label="用程序解决问题的过程">
-              <span>一个问题</span><i aria-hidden="true"></i><span>一套方法</span><i aria-hidden="true"></i><span>程序求解</span>
-            </div>
-            <h2>给校园铺网线，<br /><span>怎样铺最省？</span></h2>
-            <p class="hero-lead">每栋楼都要接入网络，网线的总长度能不能再短一点？先自己选，再看看程序怎么选。</p>
-            <div class="hero-actions">
-              <button class="hero-button primary" id="case-next" type="button">看看下一项 <span>→</span></button>
-              <a class="hero-button ghost" href="#demo-dfs">试试校园布线 <span>↗</span></a>
-            </div>
-            <div class="hero-proof" aria-label="学习路径">
-              <div><strong>01</strong><span>读懂题目</span></div>
-              <i></i>
-              <div><strong>02</strong><span>发现方法</span></div>
-              <i></i>
-              <div><strong>03</strong><span>亲手挑战</span></div>
-            </div>
-          </div>
-          <div class="hero-console mission-console" aria-label="校园布线例题">
-            <div class="console-top"><b>校园布线例题</b><em>从题目到程序</em></div>
-            <div class="mission-tabs" role="tablist" aria-label="解题步骤">
-              <button id="case-tab-0" role="tab" aria-selected="true" aria-controls="case-task-panel" class="is-active" data-case-step="0">01 读题</button>
-              <button id="case-tab-1" role="tab" aria-selected="false" aria-controls="case-task-panel" data-case-step="1" tabindex="-1">02 数据</button>
-              <button id="case-tab-2" role="tab" aria-selected="false" aria-controls="case-task-panel" data-case-step="2" tabindex="-1">03 程序</button>
-              <button id="case-tab-3" role="tab" aria-selected="false" aria-controls="case-task-panel" data-case-step="3" tabindex="-1">04 比方案</button>
-            </div>
-            <div id="case-task-panel" class="mission-body" role="tabpanel" aria-labelledby="case-tab-0">
-              <p class="mission-level" id="case-level">第 1 步 / 读题</p>
-              <h3 id="case-question">校园里的楼都要联网，网线怎么铺？</h3>
-              <div class="mission-result" id="case-result"><div class="mission-challenge"><span>两条要求</span><strong>每栋楼都要连通<br />网线总长度尽量短</strong></div></div>
-              <p class="mission-question" id="case-note">不要求每两栋楼直接相连。只要能沿着网线互相到达，就算连通。</p>
-            </div>
-            <div class="mission-footer"><span id="case-progress">第 1 步 / 共 4 步</span><a href="#what-is-informatics">什么是信息学？ ↓</a></div>
-          </div>
-        </section>
+      <main class="mainline" aria-label="信息学课程展示主线">
+        <section class="class-cover" id="mainline-hero" aria-labelledby="cover-title">
+  <div class="cover-copy"><div class="cover-school">西安市航天二中</div><h1 id="cover-title">信息学<br>课程展示</h1><p>从读懂一道题，到写出自己的解法</p></div>
+  <div class="cover-route" aria-label="课程三步">
+  <p class="cover-school">信息学课堂</p>
+  <ol><li><span>01</span><strong>读懂题目</strong></li><li><span>02</span><strong>写出解法</strong></li><li><span>03</span><strong>用样例验证</strong></li></ol>
+</div>
+</section>
 
         <nav class="story-nav" aria-label="主线导航">
-          <a href="#mainline-hero">校园例题</a>
+          <a href="#mainline-hero">封面</a>
           <a href="#what-is-informatics">计算的基础</a>
           <a href="#what-is-contest">认识信奥</a>
           <a href="#growth-path">成长路线</a>
           <a href="#real-achievements">成果与机会</a>
           <a href="#learning-map">学什么</a>
           <a href="#algorithm-lab">算法实验</a>
+          <a href="#school-achievements">学生成果</a>
           <a href="#video">课件视频</a>
         </nav>
 
@@ -80,14 +815,9 @@
           <div class="section-intro">
             <p class="hero-kicker">01 / 认识信息学</p>
             <h2>什么是信息学？</h2>
-            <p>信息学研究怎样表示和处理信息。以校园布线为例：把楼画成点，把网线画成线，再把选线的方法写成程序。</p>
+            <p>信息学研究怎样表示和处理信息。解一道题，先弄清给了什么、要算什么，再设计步骤，让计算机照着做。</p>
           </div>
-          <div class="computation-flow" aria-label="现实问题转化为计算问题">
-            <div><span>现实任务</span><strong>连接校园建筑</strong></div><i aria-hidden="true">→</i>
-            <div><span>表示信息</span><strong>节点、边、长度</strong></div><i aria-hidden="true">→</i>
-            <div><span>设计方法</span><strong>排序与判断</strong></div><i aria-hidden="true">→</i>
-            <div><span>执行与检查</span><strong>程序给出结果</strong></div>
-          </div>
+
           <div class="concept-grid">
             <article class="concept-card"><span class="concept-index">A</span><h3>数据</h3><p>把现实世界里的数字、文字、地图和关系，变成程序能够处理的形式。</p><div class="concept-line"></div></article>
             <article class="concept-card"><span class="concept-index">B</span><h3>算法</h3><p>设计清楚的执行步骤。方法选得好，复杂任务也可能很快完成。</p><div class="concept-line"></div></article>
@@ -123,19 +853,15 @@
           <p class="source-line">竞赛身份依据 <a href="https://ioinformatics.org/" target="_blank" rel="noopener">IOI 官网</a>与 <a href="https://www.noi.cn/gynoi/jj/" target="_blank" rel="noopener">NOI 系列活动简介</a>。</p>
         </section>
 
-        <section class="story-section support-section reveal" id="national-support">
-          <div class="section-intro"><p class="hero-kicker">03 / 发展与重视</p><h2>为什么重视青少年的信息学学习？</h2><p>从普及计算机，到培养科学素养和创新能力，信息学教育的发展有一段值得了解的历史。</p></div>
-          <div class="support-history">
-            <article><span class="history-year">1984</span><div><h3>“计算机的普及要从娃娃抓起”</h3><p>邓小平提出这句话。同年，中国计算机学会创办全国青少年程序设计竞赛，后来发展为 NOI。</p></div></article>
-            <article><span class="history-year">2024<br /><small>—2035</small></span><div><h3>科学教育与创新能力培养</h3><p>《教育强国建设规划纲要》部署科学素养培育“沃土计划”。</p></div></article>
-            <article><span class="history-year">CCF</span><div><h3>有组织、有规则的成长舞台</h3><p>中国计算机学会主办 NOI 系列活动。学习、能力检验与选拔，让学生能够逐步挑战更高目标。</p></div></article>
-          </div>
-          <p class="source-line"><a href="https://www.noi.cn/gynoi/jj/" target="_blank" rel="noopener">NOI 创办历史</a> · <a href="https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202501/t20250119_1176193.html?zbb=true" target="_blank" rel="noopener">教育强国建设规划纲要</a></p>
-          <p class="story-bridge">这样的支持，如何落到今天的你？第一步，从学会表达自己的思路开始。</p>
-        </section>
+        <section class="story-section support-section" id="national-support">
+  <header class="section-intro"><p class="hero-kicker">03 / 国家政策与课堂实践</p><h2>为什么重视青少年的信息学学习？</h2></header>
+  <div class="policy-dossier"><div class="policy-row"><h3>从国家规划到学校课程</h3><div class="policy-grid"><article class="policy-card"><p>2025.01 · 中共中央、国务院</p><h4><a href="https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202501/t20250119_1176193.html" target="_blank" rel="noopener">《教育强国建设规划纲要（2024—2035年）》</a></h4><div>把青少年科学素养与创新人才培养纳入长期部署，提出实施科学素养培育“沃土计划”。</div></article><article class="policy-card"><p>2025.10 · 教育部等七部门</p><h4><a href="https://www.moe.gov.cn/srcsite/A06/jcys_jyzb/202511/t20251111_1419878.html" target="_blank" rel="noopener">《关于加强中小学科技教育的意见》</a></h4><div>以科学、技术、工程、数学为重点，引导学生在真实问题中做探究、尝试设计方案。</div></article><article class="policy-card"><p>2026.06 · 国务院</p><h4><a href="https://www.ndrc.gov.cn/fggz/fzzlgh/gjjzxgh/202609/t20260928_1407868_ext.html" target="_blank" rel="noopener">《教育发展“十五五”规划》</a></h4><div>推进教育数智化，部署国家教育数字化战略和“人工智能+教育”行动。</div></article></div></div>
+  <div class="policy-row"><h3>2026 年的三个进展</h3><div class="policy-grid"><article class="policy-card"><p>2026.10 · 教育部公布</p><h4><a href="https://www.moe.gov.cn/srcsite/A06/s3321/202610/t20261009_1453396.html" target="_blank" rel="noopener">首批全国中小学科技教育实验区和实验校</a></h4><div>公布 134 个实验区、1,246 所实验校，把科技教育推进到学校和课堂层面。</div></article><article class="policy-card"><p>2026.11 · 教育部办公厅</p><h4><a href="https://hudong.moe.gov.cn/srcsite/A06/jcys_jyzb/202611/t20261126_1459657.html" target="_blank" rel="noopener">《中小学生人工智能素养框架（2026年版）》</a></h4><div>从价值观、知识、技能和思维四方面培养素养。初中阶段重在理解和应用，不只会操作工具。</div></article><article class="policy-card"><p>2026.12 · 中办、国办</p><h4><a href="https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202612/t20261202_1460472.html" target="_blank" rel="noopener">《关于深入推进基础教育高质量发展的意见》</a></h4><div>继续推进基础教育数字化，提升教师的科学、数智和教学创新能力。</div></article></div></div></div>
+  <div class="policy-bridge"><strong>我们的课堂怎么做</strong><p>把思路写成程序，用样例检验，再根据结果改进。<a href="https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582361024968.pdf" target="_blank" rel="noopener">《义务教育信息科技课程标准（2022年版）》</a>将计算思维列为核心素养之一。</p></div>
+</section>
 
         <section class="story-section growth-section reveal" id="growth-path">
-          <div class="section-intro"><p class="hero-kicker">04 / 竞赛与学习路线</p><h2>从编程入门，到国际赛场。</h2><p>CSP-J/S 是信奥学习中常见的阶段性能力检验。从基础编程出发，再逐步了解联赛、全国赛和国际赛的选拔过程。</p></div>
+          <div class="section-intro"><p class="hero-kicker">04 / 竞赛与学习路线</p><h2>从编程入门到信奥进阶</h2></div>
           <div class="growth-layout">
             <div class="growth-track" role="tablist" aria-label="信奥成长阶段">
               <button id="growth-tab-0" role="tab" aria-selected="true" aria-controls="growth-detail" data-growth-step="0" class="is-active"><span>01</span><strong>编程入门</strong><small>表达思路</small></button>
@@ -147,8 +873,7 @@
             </div>
             <div class="growth-detail" id="growth-detail" role="tabpanel" aria-labelledby="growth-tab-0"><span class="mission-level" id="growth-level">第 1 站</span><h3 id="growth-title">先写出一个能运行的程序。</h3><p id="growth-text">从输入输出、条件和循环开始。把自己的解题方法写成代码，让它正确运行，就是学习编程的第一步。</p><button class="hero-button ghost" id="growth-next" type="button">看看下一阶段 →</button></div>
           </div>
-          <p class="route-disclaimer">常见学习与参与方向，不代表自动晋级。实际资格依当年、当地通知。</p>
-          <details class="teacher-note"><summary>查看 CSP 与后续信奥活动的实际衔接和参与条件</summary><p>CSP-J/S、NOIP 与 NOI 均由 CCF 组织，学习内容围绕算法与程序设计。NOIP 2025 部分推荐名额要求参加过当年 CSP-S 第二轮，部分省份也参考相关成绩选拔，体现实际衔接。CSP 正式性质为能力认证，NOIP、NOI 为竞赛。2026 年 CSP 报名须在 9 月 1 日前满 12 周岁，认证结果名称规范为一级、二级、三级能力等级。正式参赛与体验资格需分别核对。</p><div class="note-links"><a href="https://www.noi.cn/xw/2025-10-10/849337.shtml" target="_blank" rel="noopener">NOIP 名额方案（2025）</a><a href="https://www.noi.cn/xw/2026-07-06/908222.shtml" target="_blank" rel="noopener">CSP-J/S 说明（2026）</a><a href="https://www.noi.cn/xw/2026-09-09/930554.shtml" target="_blank" rel="noopener">等级名称规范</a></div></details>
+          <p class="source-line route-reference">CSP-J/S 是能力认证，NOIP、NOI 是竞赛。<a href="https://www.noi.cn/xw/2026-07-06/908222.shtml" target="_blank" rel="noopener">CCF 认证说明</a></p>
           <p class="story-bridge">远处的舞台真的有中学生站上去吗？看看今年的真实成绩。</p>
         </section>
 
@@ -161,19 +886,16 @@
             <article><span class="medal-label silver">银牌</span><h3>何宇翔</h3><p>重庆南开（融侨）中学校</p></article>
           </div>
           <p class="source-line">成绩来源：<a href="https://www.noi.cn/xw/2026-08-16/924196.shtml" target="_blank" rel="noopener">NOI 官网 IOI 2026 中国队报道</a>。</p>
-          <div class="peer-results"><div><p class="hero-kicker">身边的学习案例</p><h3>同龄人是怎样开始的？</h3><p>课件里也记录了从基础训练开始、取得阶段性成绩的学生。</p></div><div><span>2025 年 PPT 案例 / 八年级</span><strong>王某轩 <b>400 分</b></strong></div><div><span>2025 年 PPT 案例 / 七年级</span><strong>彭某范 <b>364 分</b></strong></div></div>
-          <p class="route-disclaimer">同龄案例为课件展示的历史认证成绩，保留匿名和年份。国际成绩来自长期学习，不代表短期训练效果。</p>
-          <p class="story-bridge">成绩展示能力，也可能打开真实的高校选拔机会。公开的政策，我们直接讲清楚。</p>
         </section>
 
         <section class="story-section opportunities-section reveal" id="admission-opportunities">
-          <div class="section-intro"><p class="hero-kicker">06 / 成绩与升学机会</p><h2>竞赛成绩能带来哪些升学机会？</h2><p>学习价值与升学机会可以同时了解。保送、强基破格、综合评价，对应不同条件和选拔机制。</p></div>
+          <div class="section-intro"><p class="hero-kicker">06 / 成绩与升学机会</p><h2>竞赛成绩能带来哪些升学机会？</h2><p>保送、强基计划、综合评价，分别对应不同的申请条件。</p></div>
           <div class="opportunity-grid">
             <article><span class="opportunity-index">01 / 保送</span><h3>清华、北大<br />学科竞赛保送</h3><p class="opportunity-condition">关键条件：入选国家集训队</p><p>符合保送资格与毕业要求的优秀选手，可按高校简章申请，经审核、笔试和面试等考核选拔。</p><p class="opportunity-boundary">不是任意 NOI 金牌都自动保送。</p><div class="note-links"><a href="https://join-tsinghua.edu.cn/info/1006/2131.htm" target="_blank" rel="noopener">清华 2026 简章 ↗</a><a href="https://bkzs.pku.edu.cn/tzgg/7cb048dd07d6453b903a3739b28eee14.htm" target="_blank" rel="noopener">北大 2026 简章 ↗</a></div></article>
             <article><span class="opportunity-index">02 / 强基</span><h3>全国决赛成绩<br />破格入围机会</h3><p class="opportunity-condition">清北 2026：全国决赛二等奖及以上</p><p>符合条件的国金、国银选手可申请破格，审核通过后获得破格入围资格，仍须达到规定高考线并参加校测。</p><p class="opportunity-boundary">破格入围不等于固定降分或保证录取；上述条件不含国铜。</p><div class="note-links"><a href="https://www.join-tsinghua.edu.cn/info/1033/2166.htm" target="_blank" rel="noopener">清华 2026 简章 ↗</a><a href="https://bkzs.pku.edu.cn/tzgg/4dc8487f304e476786627574e8744c27.htm" target="_blank" rel="noopener">北大 2026 简章 ↗</a></div></article>
             <article><span class="opportunity-index">03 / 综评</span><h3>学科特长<br />成为申报材料</h3><p class="opportunity-condition">具体奖项依学校、年度和地区</p><p>例如东南大学 2026 年江苏综评指南，允许填写高中阶段五项学科奥赛省级赛区决赛一等奖并上传证书。</p><p class="opportunity-boundary">可提交特长材料，不代表统一加分或直接录取。</p><div class="note-links"><a href="https://zsb.seu.edu.cn/2026/0428/c23617a566011/page.htm" target="_blank" rel="noopener">东南大学 2026 文件 ↗</a></div></article>
           </div>
-          <details class="teacher-note"><summary>家长说明：奖项层次和招生政策如何核对</summary><p>这里的国金、国银、国铜指 NOI 全国赛成绩，与 IOI 奖牌、NOIP 奖项及 CSP 能力等级区分。国铜是重要的全国赛成果，但不能据清北上述简章宣称同样享有强基破格资格。NOIP 省级成绩、CSP 等级与省队身份在不同高校申报中的适用性须分别核对。保送、强基和综评与给高考总分直接加分不是同一种机制。网页展示 2026 年公开实例，不能承诺学生毕业时政策不变。</p><div class="note-links"><a href="https://www.moe.gov.cn/jyb_xwfb/s271/202511/t20251103_1418853.html" target="_blank" rel="noopener">教育部特殊类型招生说明</a></div></details>
+          
           <p class="story-bridge">看见远处的目标之后，回到脚下：这些能力，究竟从哪里学起？</p>
         </section>
 
@@ -192,6 +914,11 @@
               <article><span class="level-tag">能力收获</span><h3>解题时会用到的能力</h3><p class="skill-list"><b>逻辑</b><b>抽象</b><b>建模</b><b>调试</b><b>优化</b><b>创造</b></p></article>
             </div>
           </div>
+<section class="work-examples" aria-labelledby="work-heading"><div class="work-heading"><p class="hero-kicker">课堂实录</p><h3 id="work-heading">学生优秀笔记与作业</h3></div><div class="work-part"><div class="work-heading"><p class="hero-kicker">01 / 解题笔记</p><h4>先把题想清楚</h4></div><div class="work-pair"><article class="public-work-example"><h5>解题笔记｜扑克牌</h5><p>相同的牌排在一起。排完序，只要比较相邻两张，就能统计不同的牌。</p></article><article class="public-work-example"><h5>解题笔记｜乘方</h5><p>把乘方拆成一次次相乘。每次更新结果后检查是否超过题目的上限。</p></article></div></div><div class="work-part"><div class="work-heading"><p class="hero-kicker">02 / 优秀作业</p><h4>把思路写成程序</h4></div><div class="work-pair"><article class="public-work-example"><h5>优秀作业｜提取字符串中的数字</h5><p>遍历字符串，遇到数字就留下。再按题目要求排序和输出。</p></article><article class="public-work-example"><h5>优秀作业｜完整题解</h5><p>同一份作业分写题意、样例、方法和代码，便于复查思路和实现是否一致。</p></article></div></div><div class="work-part"><div class="work-heading"><p class="hero-kicker">03 / 订正与复盘</p><h4>写完以后，再回头检查</h4></div><div class="work-pair"><article class="public-work-example"><h5>订正笔记｜给代码做标注</h5><p>把容易混淆的语句和需要复查的条件分别标出来。</p></article><article class="public-work-example"><h5>课后复盘｜写下方法总结</h5><p>除了程序，还记录这道题用了什么方法，方便下次迁移到类似问题。</p></article></div></div><section class="training-record" aria-labelledby="training-title">
+  <header><p class="hero-kicker">阶段练习</p><h4 id="training-title">校内测试赛记录</h4></header>
+  <p class="public-record">2026 年 7–8 月，科创班安排了多场校内测试。学生在规定时间内完成程序，再回到课堂复盘解法和易错点。</p>
+</section>
+</section>
         </section>
 
         <section class="story-section lab-intro-section reveal" id="algorithm-lab">
@@ -330,28 +1057,1262 @@
         </div>
       </main>
 
-      <section class="story-section lab-recap reveal" id="lab-recap"><div class="section-intro"><p class="hero-kicker">09 / 实验回顾</p><h2>为什么有些短网线也要跳过？</h2><p>如果两栋楼已经能通过其他网线互相到达，再接一条线只会形成环、增加长度。克鲁斯卡尔算法会跳过这条线。</p></div><div class="recap-line"><span>提出任务</span><span>表示信息</span><span>设计步骤</span><span>运行检查</span></div><p class="story-bridge">接下来学习信息学，就是学习更多解题方法，再把它们写成能运行的程序。</p><a class="hero-button primary" href="#video">最后，看课件视频 ↓</a></section>
-
-      <section class="video-section reveal" id="video" aria-label="课件视频">
-        <div class="video-copy">
-          <p class="hero-kicker">10 / 课件视频</p>
-          <h2>最后，一起看这段视频。</h2>
-          <p>看完课件视频，再想一个问题：<br /><strong>你身边有什么任务，值得被描述成一个可以计算的问题？</strong></p>
-          <a class="hero-button ghost" href="#mainline-top">↑ 回到主线开头</a>
-        </div>
-        <div class="video-frame">
-          <video id="course-video" controls playsinline preload="none" poster="assets/infosci-poster.jpg" aria-label="信息学课件最后的视频">
-            <source src="assets/infosci-course-pages.webm" type="video/webm" />
-            <source src="assets/infosci-course-browser.mp4" type="video/mp4" />
-            当前浏览器不支持视频播放。
-          </video>
-          <div class="video-caption"><button class="hero-button primary" id="video-play" type="button">▶ 播放课件视频</button><span id="video-status" role="status">课件视频 · 点击播放</span><button class="video-retry" id="video-retry" type="button" hidden>重新加载视频</button><a href="assets/infosci-course-pages.webm" target="_blank" rel="noopener">单独打开视频 ↗</a></div>
-        </div>
-      </section>
-      <footer class="site-footer"><span>stickman的信息学体验馆 / 少年探索课</span><span>竞赛与招生实例核对至 2026 年 9 月 · 具体规则以官方当年文件为准</span><a href="#mainline-top">回到开头 ↑</a></footer>
+      <section class="school-outcomes projection-section" id="school-achievements" aria-labelledby="outcomes-title">
+  <div class="outcome-lead">
+    <div><p class="cover-school">2026 年 · CSP-J 入门组</p><h2 id="outcomes-title">航天二中<br>学生成果展示</h2>
+    <div class="outcome-tally"><div><small>第一轮</small><strong>21<span> 份</span></strong></div><div><small>第二轮</small><strong>4<span> 份</span></strong></div></div>
+    <p class="outcome-note">认证证书按轮次统计</p></div>
+  </div>
+</section><section class="projection-section public-results" aria-label="分轮次认证等级统计">
+ <div><h3>第一轮</h3><p>一级 3 份 · 二级 10 份 · 三级 8 份</p></div>
+ <div><h3>第二轮</h3><p>一级 1 份 · 二级 3 份</p></div>
+</section>
+<section class="projection-section restored-video" id="video" aria-labelledby="video-title">
+ <header><p class="cover-school">课件视频</p><h2 id="video-title">最后，一起看这段视频。</h2></header>
+ <video controls playsinline preload="metadata" aria-label="原课件视频">
+  <source src="./assets/infosci-course-pages.webm" type="video/webm">
+  当前浏览器不支持视频播放。
+ </video>
+</section>
+      <footer class="site-footer"><span>西安市航天二中 · 信息学课程展示</span><a href="#mainline-top">回到开头 ↑</a></footer>
     </div>
     <a class="return-mainline" id="return-mainline" href="#mainline-top" aria-label="回到主线开头">↟ <span>回到主线开头</span></a>
-    <script src="app.js?v=promo-20261212"></script>
-    <script src="story.js?v=promo-20261212"></script>
+    <script>
+const CODE_DEFAULTS = {
+  dfs: {
+    dfs: {
+    core: [
+      'void dfs(int x, int y) {',
+      '    if (已经送完所有订单) return;',
+      '',
+      '    visited[x][y] = true;       // 标记当前位置',
+      '    if (这里有客户) deliver();',
+      '',
+      '    for (四个方向) {',
+      '        if (可以走 && !visited[nx][ny]) {',
+      '            dfs(nx, ny);         // 递归深入',
+      '        }',
+      '    }',
+      '',
+      '    return;                     // 走不通就回退',
+      '}',
+    ],
+    full: [
+      '#include <iostream>',
+      '#include <string>',
+      '#include <vector>',
+      'using namespace std;',
+      '',
+      'vector<string> maze;',
+      'vector<vector<bool>> visited;',
+      'bool delivered[10] = {};',
+      'int deliveredCount = 0, total = 0;',
+      'int startX = 0, startY = 0;',
+      'int dx[4] = {-1, 0, 1, 0};',
+      'int dy[4] = {0, 1, 0, -1};',
+      '',
+      'bool isCustomer(char cell) {',
+      '    return cell >= \'1\' && cell <= \'9\';',
+      '}',
+      '',
+      'bool canMove(int x, int y) {',
+      '    return x >= 0 && x < (int)maze.size()',
+      '        && y >= 0 && y < (int)maze[0].size()',
+      '        && maze[x][y] != \'#\' && !visited[x][y];',
+      '}',
+      '',
+      'void dfs(int x, int y) {',
+      '    visited[x][y] = true;       // 标记当前位置',
+      '    char cell = maze[x][y];',
+      '    if (isCustomer(cell) && !delivered[cell - \'0\']) {',
+      '        delivered[cell - \'0\'] = true;',
+      '        ++deliveredCount;',
+      '    }',
+      '    if (deliveredCount == total) return;',
+      '',
+      '    for (int i = 0; i < 4; i++) {',
+      '        int nx = x + dx[i], ny = y + dy[i];',
+      '        if (canMove(nx, ny)) {',
+      '            dfs(nx, ny);         // 递归深入',
+      '            if (deliveredCount == total) return;',
+      '        }',
+      '    }',
+      '    // 没有新路，函数结束后回到上一层',
+      '}',
+      '',
+      'int main() {',
+      '    int height, width;',
+      '    cin >> height >> width;',
+      '    maze.resize(height);',
+      '    for (int i = 0; i < height; i++) {',
+      '        cin >> maze[i];',
+      '        for (int j = 0; j < width; j++) {',
+      '            if (isCustomer(maze[i][j])) ++total;',
+      '            if (maze[i][j] == \'S\') startX = i, startY = j;',
+      '        }',
+      '    }',
+      '    visited.assign(height, vector<bool>(width, false));',
+      '    dfs(startX, startY);',
+      '    if (deliveredCount == total) cout << "全部送达" << endl;',
+      '    else cout << deliveredCount << "/" << total << " 个订单已送达" << endl;',
+      '    return 0;',
+      '}',
+    ],
+      },
+    bfs: {
+      core: [
+        'queue<State> q;                 // 先进先出',
+        'q.push({起点, 0});              // 还没有送达客户',
+        '',
+        'while (!q.empty()) {',
+        '    State cur = q.front(); q.pop();',
+        '    for (四个方向) {',
+        '        if (可以走 && 状态没有访问过) {',
+        '            next.mask = cur.mask;',
+        '            if (这里有客户) 更新 mask;',
+        '            q.push(next);',
+        '        }',
+        '    }',
+        '}',
+        '第一次找到全部客户，就是最短路线。',
+      ],
+      full: [
+        '#include <iostream>',
+        '#include <queue>',
+        '#include <string>',
+        '#include <vector>',
+        'using namespace std;',
+        '',
+        'struct State { int x, y, mask; };',
+        'int dx[4] = {-1, 0, 1, 0};',
+        'int dy[4] = {0, 1, 0, -1};',
+        '',
+        'bool canMove(const vector<string>& maze, int x, int y) {',
+        '    return x >= 0 && x < (int)maze.size()',
+        '        && y >= 0 && y < (int)maze[0].size()',
+        '        && maze[x][y] != \'#\';',
+        '}',
+        '',
+        'int main() {',
+        '    int height, width, sx, sy, targetCount;',
+        '    cin >> height >> width;',
+        '    vector<string> maze(height);',
+        '    for (int i = 0; i < height; i++) {',
+        '        cin >> maze[i];',
+        '        for (int j = 0; j < width; j++)',
+        '            if (maze[i][j] == \'S\') sx = i, sy = j;',
+        '    }',
+        '    cin >> targetCount;',
+        '    int fullMask = (1 << targetCount) - 1;',
+        '    queue<State> q;',
+        '    q.push({sx, sy, 0});',
+        '    vector<vector<vector<int>>> dist(',
+        '        height, vector<vector<int>>(',
+        '            width, vector<int>(1 << targetCount, -1)));',
+        '    dist[sx][sy][0] = 0;',
+        '    bool found = false;',
+        '    while (!q.empty()) {',
+        '        State cur = q.front(); q.pop();',
+        '        if (cur.mask == fullMask) {',
+        '            cout << "最短路线长度: " << dist[cur.x][cur.y][cur.mask] << endl;',
+        '            found = true;',
+        '            break;',
+        '        }',
+        '        for (int i = 0; i < 4; i++) {',
+        '            int nx = cur.x + dx[i], ny = cur.y + dy[i];',
+        '            if (!canMove(maze, nx, ny)) continue;',
+        '            int nextMask = cur.mask;',
+        '            if (maze[nx][ny] >= \'1\' && maze[nx][ny] <= \'9\')',
+        '                nextMask |= 1 << (maze[nx][ny] - \'1\');',
+        '            if (dist[nx][ny][nextMask] == -1) {',
+        '                dist[nx][ny][nextMask] = dist[cur.x][cur.y][cur.mask] + 1;',
+        '                q.push({nx, ny, nextMask});',
+        '            }',
+        '        }',
+        '    }',
+        '    if (!found) cout << "无法完成全部配送" << endl;',
+        '    return 0;',
+        '}',
+      ],
+    },
+    dijkstra: {
+      core: [
+        'struct State { string node; int mask; int cost; };',
+        'priority_queue<State> pending;     // 最小耗时优先',
+        'dist[餐厅][0] = 0;                 // 还没送达任何订单',
+        'pending.push({餐厅, 0, 0});',
+        '',
+        'while (!pending.empty()) {',
+        '    State cur = pending.top(); pending.pop();',
+        '    if (cur.mask == 全部订单) break;',
+        '',
+        '    for (每一条相邻道路) {',
+        '        nextMask = cur.mask | 这条路上的客户;',
+        '        nextCost = cur.cost + road.minutes;',
+        '        if (nextCost < dist[next][nextMask]) {',
+        '            dist[next][nextMask] = nextCost;',
+        '            pending.push({next, nextMask, nextCost});',
+        '        }',
+        '    }',
+        '}',
+        '第一次取出的“全部送达”状态，就是最优方案。',
+      ],
+      full: [
+        '#include <iostream>',
+        '#include <queue>',
+        '#include <string>',
+        '#include <unordered_map>',
+        'using namespace std;',
+        '',
+        'struct State { string node; int mask, cost; };',
+        'struct Compare {',
+        '    bool operator()(const State& a, const State& b) {',
+        '        return a.cost > b.cost;',
+        '    }',
+        '};',
+        '',
+        'priority_queue<State, vector<State>, Compare> pending;',
+        'unordered_map<string, int> dist;',
+        'int fullMask = (1 << customerCount) - 1;',
+        '',
+        'pending.push({"S", 0, 0});',
+        'dist["S|0"] = 0;',
+        '',
+        'while (!pending.empty()) {',
+        '    State cur = pending.top(); pending.pop();',
+        '    string curKey = cur.node + "|" + to_string(cur.mask);',
+        '    if (cur.cost != dist[curKey]) continue;',
+        '    if (cur.mask == fullMask) {',
+        '        cout << "最优耗时: " << cur.cost << " 分钟" << endl;',
+        '        break;',
+        '    }',
+        '',
+        '    for (Road road : graph[cur.node]) {',
+        '        int nextMask = cur.mask | customerBit[road.to];',
+        '        int nextCost = cur.cost + road.minutes;',
+        '        string nextKey = road.to + "|" + to_string(nextMask);',
+        '        if (!dist.count(nextKey) || nextCost < dist[nextKey]) {',
+        '            dist[nextKey] = nextCost;',
+        '            pending.push({road.to, nextMask, nextCost});',
+        '        }',
+        '    }',
+        '}',
+      ],
+    },
+    kruskal: {
+      core: [
+        'struct Edge { int a, b, w; };',
+        'bool cmp(Edge x, Edge y) {',
+        '    return x.w < y.w;',
+        '}',
+        '',
+        'sort(e, e + m, cmp);',
+        'int total = 0, cnt = 0;',
+        '',
+        'for (int i = 0; i < m; i++) {',
+        '    int a = findRoot(e[i].a);',
+        '    int b = findRoot(e[i].b);',
+        '    if (a == b) continue;          // 会形成环',
+        '    parent[a] = b;',
+        '    total += e[i].w;',
+        '    cnt++;',
+        '    if (cnt == n - 1) break;',
+        '}',
+        'cout << total << endl;',
+      ],
+      full: [
+        '#include <algorithm>',
+        '#include <iostream>',
+        'using namespace std;',
+        '',
+        'struct Edge { int a, b, w; };',
+        'Edge e[100];',
+        'int parent[100];',
+        '',
+        'int findRoot(int x) {',
+        '    while (parent[x] != x) x = parent[x];',
+        '    return x;',
+        '}',
+        '',
+        'bool cmp(Edge x, Edge y) {',
+        '    return x.w < y.w;',
+        '}',
+        '',
+        'int main() {',
+        '    int n, m;',
+        '    cin >> n >> m;',
+        '    for (int i = 0; i < m; i++)',
+        '        cin >> e[i].a >> e[i].b >> e[i].w;',
+        '    for (int i = 0; i < n; i++) parent[i] = i;',
+        '',
+        '    sort(e, e + m, cmp);',
+        '    int total = 0, cnt = 0;',
+        '    for (int i = 0; i < m; i++) {',
+        '        int a = findRoot(e[i].a);',
+        '        int b = findRoot(e[i].b);',
+        '        if (a == b) {',
+        '            cout << "跳过：会形成环" << endl;',
+        '            continue;',
+        '        }',
+        '        parent[a] = b;',
+        '        total += e[i].w;',
+        '        cnt++;',
+        '        if (cnt == n - 1) break;',
+        '    }',
+        '',
+        '    cout << "最小布线成本: " << total << endl;',
+        '    return 0;',
+        '}',
+      ],
+    },
+  },
+};
+
+const CODE_LINE_MAP = {
+  dfs: {
+    dfs: {
+      core: { initial: 1, visit: 4, deliver: 5, complete: 2, move: 9, return: 9, backtrack: 13, failure: 2 },
+      full: { initial: 55, visit: 25, deliver: 28, complete: 31, move: 36, return: 37, backtrack: 40, failure: 57 },
+    },
+    bfs: {
+      core: { initial: 2, candidate: 7, shortest: 14, failure: 14 },
+      full: { initial: 29, candidate: 48, shortest: 38, failure: 54 },
+    },
+    dijkstra: {
+      core: { initial: 3, pop: 7, relax: 13, complete: 9 },
+      full: { initial: 18, pop: 23, relax: 34, complete: 27 },
+    },
+    kruskal: {
+      core: { initial: 6, consider: 9, skip: 12, add: 13, complete: 18 },
+      full: { initial: 25, consider: 27, skip: 30, add: 34, complete: 40 },
+    },
+  },
+};
+
+const state = {
+  activeDemo: 'dfs',
+
+
+
+  mazeKey: 'campus',
+  dfsSteps: [],
+  dfsIndex: 0,
+  playing: false,
+  timer: null,
+  speed: 300,
+  codePanelOpen: { dfs: false },
+  codeMode: { dfs: 'core' },
+  codePhase: { dfs: 'kruskal' },
+  codeEditing: { dfs: false },
+  codeLines: {
+
+    dfs: {
+      dfs: { core: [...CODE_DEFAULTS.dfs.dfs.core], full: [...CODE_DEFAULTS.dfs.dfs.full] },
+      bfs: { core: [...CODE_DEFAULTS.dfs.bfs.core], full: [...CODE_DEFAULTS.dfs.bfs.full] },
+      dijkstra: { core: [...CODE_DEFAULTS.dfs.dijkstra.core], full: [...CODE_DEFAULTS.dfs.dijkstra.full] },
+      kruskal: { core: [...CODE_DEFAULTS.dfs.kruskal.core], full: [...CODE_DEFAULTS.dfs.kruskal.full] },
+    },
+  },
+  mazePhase: 'dfs',
+  routeData: null,
+  routeSteps: [],
+  routeIndex: 0,
+  guessEdges: new Set(),
+};
+
+const $ = (selector) => document.querySelector(selector);
+
+function escapeHtml(value) {
+  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function highlightCode(value) {
+  let html = escapeHtml(value);
+  html = html.replace(/(\/\/.*)$/g, '<span class="code-comment">$1</span>');
+  html = html.replace(/\b(double|int|bool|void|for|if|return|true|false|char|const|using|namespace|include|vector|string|auto)\b/g, '<span class="code-keyword">$1</span>');
+  html = html.replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="code-number">$1</span>');
+  return html;
+}
+
+function renderCode(target, demo, semanticLine) {
+  const phase = demo === 'dfs' ? state.codePhase.dfs : null;
+  const mode = state.codeMode[demo];
+  const codeLines = phase ? state.codeLines[demo][phase] : state.codeLines[demo];
+  const lines = codeLines[mode];
+  const lineMap = phase ? CODE_LINE_MAP[demo][phase][mode] : CODE_LINE_MAP[demo][mode];
+  const currentLine = lineMap[semanticLine] || 0;
+  const editing = state.codeEditing[demo];
+  target.innerHTML = lines.map((line, index) => {
+    const lineNumber = index + 1;
+    const current = currentLine === lineNumber ? ' is-current' : '';
+    const content = editing ? escapeHtml(line) || '&nbsp;' : highlightCode(line) || '&nbsp;';
+    return `<div class="code-line${current}"><span class="line-number">${lineNumber}</span><span class="code-text" data-code-demo="${demo}" data-code-phase="${phase}" data-code-line="${lineNumber}" contenteditable="${editing}" spellcheck="false">${content}</span></div>`;
+  }).join('');
+  const toggle = document.querySelector(`[data-code-toggle="${demo}"]`);
+  if (toggle) toggle.textContent = editing ? '完成编辑' : '编辑代码';
+  document.querySelectorAll(`[data-code-tab-demo="${demo}"]`).forEach((tab) => {
+    const active = tab.dataset.codeMode === mode;
+    tab.classList.toggle('is-active', active);
+    tab.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+  const phaseTag = target.closest('.code-panel')?.querySelector('.language-tag');
+  if (phaseTag && demo === 'dfs') phaseTag.textContent = phase === 'kruskal' ? 'Kruskal · C++98' : phase === 'dijkstra' ? 'Dijkstra · C++98' : phase.toUpperCase();
+}
+
+function setCodePanelOpen(demo, open) {
+  state.codePanelOpen[demo] = open;
+  const workspace = document.querySelector(`#demo-${demo} .workspace-grid`);
+  const panel = document.querySelector(`#${demo}-code-panel`);
+  const opener = document.querySelector(`[data-code-open="${demo}"]`);
+  if (workspace) workspace.classList.toggle('code-collapsed', !open);
+  if (panel) panel.classList.toggle('is-hidden', !open);
+  if (opener) opener.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (!open) state.codeEditing[demo] = false;
+  renderActive();
+}
+
+const deliveryScenarios = {
+  campus: {
+    label: '校园基础网络',
+    subtitle: '6 栋建筑 · 10 条候选网线 · 数字代表长度（米）',
+    start: 'S',
+    nodes: {
+      S: { x: 90, y: 280, label: '网络中心', kind: 'start' },
+      A: { x: 260, y: 110, label: '教学楼', kind: 'building' },
+      B: { x: 550, y: 90, label: '图书馆', kind: 'building' },
+      C: { x: 260, y: 470, label: '实验楼', kind: 'building' },
+      D: { x: 620, y: 470, label: '宿舍', kind: 'building' },
+      E: { x: 820, y: 270, label: '体育馆', kind: 'building' },
+    },
+    edges: [
+      { a: 'A', b: 'B', weight: 2, labelX: 405, labelY: 100 },
+      { a: 'D', b: 'E', weight: 2, labelX: 735, labelY: 380 },
+      { a: 'B', b: 'C', weight: 3, labelX: 460, labelY: 215 },
+      { a: 'C', b: 'D', weight: 4, labelX: 440, labelY: 440 },
+      { a: 'S', b: 'A', weight: 5, labelX: 155, labelY: 185 },
+      { a: 'A', b: 'D', weight: 3, labelX: 365, labelY: 205 },
+      { a: 'B', b: 'E', weight: 7, labelX: 700, labelY: 165 },
+      { a: 'S', b: 'C', weight: 8, labelX: 145, labelY: 390 },
+      { a: 'S', b: 'B', weight: 8, labelX: 340, labelY: 35, cubic: { c1: { x: 125, y: 25 }, c2: { x: 405, y: -20 } } },
+      { a: 'C', b: 'E', weight: 9, labelX: 525, labelY: 555, cubic: { c1: { x: 380, y: 610 }, c2: { x: 700, y: 600 } } },
+    ],
+  },
+  neighborhood: {
+    label: '小区供电网络',
+    subtitle: '7 个节点 · 13 条候选线路 · 中心放射结构',
+    start: 'S',
+    nodes: {
+      S: { x: 450, y: 310, label: '变电站', kind: 'start' },
+      A: { x: 170, y: 105, label: '1 号楼', kind: 'building' },
+      B: { x: 450, y: 70, label: '2 号楼', kind: 'building' },
+      C: { x: 750, y: 150, label: '3 号楼', kind: 'building' },
+      D: { x: 760, y: 470, label: '4 号楼', kind: 'building' },
+      E: { x: 450, y: 570, label: '5 号楼', kind: 'building' },
+      F: { x: 150, y: 450, label: '6 号楼', kind: 'building' },
+    },
+    edges: [
+      { a: 'S', b: 'A', weight: 2, labelX: 290, labelY: 205 },
+      { a: 'S', b: 'B', weight: 3, labelX: 490, labelY: 185 },
+      { a: 'S', b: 'C', weight: 4, labelX: 610, labelY: 235 },
+      { a: 'S', b: 'D', weight: 5, labelX: 615, labelY: 395 },
+      { a: 'S', b: 'E', weight: 6, labelX: 450, labelY: 445 },
+      { a: 'S', b: 'F', weight: 7, labelX: 285, labelY: 390 },
+      { a: 'A', b: 'B', weight: 3, labelX: 305, labelY: 70 },
+      { a: 'B', b: 'C', weight: 5, labelX: 610, labelY: 95 },
+      { a: 'C', b: 'D', weight: 6, labelX: 790, labelY: 310 },
+      { a: 'D', b: 'E', weight: 7, labelX: 610, labelY: 535 },
+      { a: 'E', b: 'F', weight: 8, labelX: 285, labelY: 520 },
+      { a: 'F', b: 'A', weight: 9, labelX: 110, labelY: 280 },
+      { a: 'B', b: 'E', weight: 10, labelX: 505, labelY: 330, curve: { x: 580, y: 315 } },
+    ],
+  },
+  city: {
+    label: '城市应急通信',
+    subtitle: '8 个节点 · 15 条候选线路 · 城市网格结构',
+    start: 'S',
+    nodes: {
+      S: { x: 100, y: 315, label: '指挥中心', kind: 'start' },
+      A: { x: 275, y: 110, label: '医院', kind: 'building' },
+      B: { x: 500, y: 105, label: '警务站', kind: 'building' },
+      C: { x: 730, y: 110, label: '消防站', kind: 'building' },
+      D: { x: 275, y: 335, label: '避难所', kind: 'building' },
+      E: { x: 500, y: 335, label: '中继站', kind: 'building' },
+      F: { x: 730, y: 335, label: '体育馆', kind: 'building' },
+      G: { x: 500, y: 560, label: '学校', kind: 'building' },
+    },
+    edges: [
+      { a: 'A', b: 'B', weight: 2, labelX: 385, labelY: 75 },
+      { a: 'B', b: 'C', weight: 2, labelX: 615, labelY: 75 },
+      { a: 'D', b: 'E', weight: 3, labelX: 385, labelY: 300 },
+      { a: 'E', b: 'F', weight: 3, labelX: 615, labelY: 300 },
+      { a: 'E', b: 'G', weight: 4, labelX: 535, labelY: 450 },
+      { a: 'S', b: 'D', weight: 5, labelX: 180, labelY: 325 },
+      { a: 'A', b: 'D', weight: 5, labelX: 245, labelY: 220 },
+      { a: 'B', b: 'E', weight: 6, labelX: 500, labelY: 220 },
+      { a: 'C', b: 'F', weight: 6, labelX: 745, labelY: 220 },
+      { a: 'S', b: 'A', weight: 7, labelX: 175, labelY: 190 },
+      { a: 'D', b: 'G', weight: 7, labelX: 365, labelY: 450 },
+      { a: 'B', b: 'F', weight: 8, labelX: 620, labelY: 230, curve: { x: 690, y: 210 } },
+      { a: 'A', b: 'E', weight: 8, labelX: 375, labelY: 225, curve: { x: 385, y: 300 } },
+      { a: 'S', b: 'B', weight: 9, labelX: 300, labelY: 45, cubic: { c1: { x: 150, y: -15 }, c2: { x: 390, y: -10 } } },
+      { a: 'C', b: 'G', weight: 10, labelX: 630, labelY: 430, curve: { x: 760, y: 500 } },
+    ],
+  },
+  district: {
+    label: '山区应急通信',
+    subtitle: '9 个节点 · 18 条候选线路 · 不规则骨干结构',
+    start: 'S',
+    nodes: {
+      S: { x: 75, y: 320, label: '指挥车', kind: 'start' },
+      A: { x: 230, y: 105, label: '山口', kind: 'building' },
+      B: { x: 455, y: 105, label: '峰顶', kind: 'building' },
+      C: { x: 705, y: 105, label: '北站', kind: 'building' },
+      D: { x: 230, y: 330, label: '西坡', kind: 'building' },
+      H: { x: 455, y: 330, label: '中继站', kind: 'building' },
+      E: { x: 705, y: 330, label: '东站', kind: 'building' },
+      F: { x: 230, y: 555, label: '村落', kind: 'building' },
+      G: { x: 515, y: 560, label: '峡谷', kind: 'building' },
+    },
+    edges: [
+      { a: 'A', b: 'B', weight: 2, labelX: 340, labelY: 72 },
+      { a: 'B', b: 'C', weight: 2, labelX: 585, labelY: 72 },
+      { a: 'D', b: 'H', weight: 3, labelX: 340, labelY: 300 },
+      { a: 'H', b: 'E', weight: 3, labelX: 585, labelY: 300 },
+      { a: 'F', b: 'G', weight: 4, labelX: 370, labelY: 535 },
+      { a: 'S', b: 'D', weight: 4, labelX: 150, labelY: 330 },
+      { a: 'A', b: 'D', weight: 5, labelX: 215, labelY: 220 },
+      { a: 'B', b: 'H', weight: 5, labelX: 455, labelY: 215 },
+      { a: 'C', b: 'E', weight: 6, labelX: 705, labelY: 220 },
+      { a: 'H', b: 'G', weight: 6, labelX: 500, labelY: 445 },
+      { a: 'S', b: 'A', weight: 7, labelX: 150, labelY: 190 },
+      { a: 'D', b: 'F', weight: 7, labelX: 215, labelY: 445 },
+      { a: 'B', b: 'E', weight: 8, labelX: 600, labelY: 230, curve: { x: 650, y: 285 } },
+      { a: 'A', b: 'H', weight: 8, labelX: 350, labelY: 220, curve: { x: 380, y: 265 } },
+      { a: 'E', b: 'G', weight: 9, labelX: 650, labelY: 440, curve: { x: 600, y: 470 } },
+      { a: 'S', b: 'H', weight: 10, labelX: 300, labelY: 265, curve: { x: 275, y: 250 } },
+      { a: 'S', b: 'B', weight: 11, labelX: 285, labelY: 35, cubic: { c1: { x: 130, y: -10 }, c2: { x: 360, y: -5 } } },
+      { a: 'C', b: 'G', weight: 12, labelX: 720, labelY: 390, curve: { x: 840, y: 485 } },
+    ],
+  },
+  disconnected: {
+    label: '断开的岛屿网络',
+    subtitle: '8 个节点 · 10 条候选线路 · 图不连通',
+    possible: false,
+    start: 'S',
+    nodes: {
+      S: { x: 80, y: 300, label: '岛屿 A 中心', kind: 'start' },
+      A: { x: 220, y: 110, label: '岛屿 A 北站', kind: 'building' },
+      B: { x: 430, y: 130, label: '岛屿 A 东站', kind: 'building' },
+      C: { x: 320, y: 450, label: '岛屿 A 南站', kind: 'building' },
+      E: { x: 620, y: 110, label: '岛屿 B 北站', kind: 'building' },
+      F: { x: 820, y: 110, label: '岛屿 B 东站', kind: 'building' },
+      G: { x: 800, y: 400, label: '岛屿 B 南站', kind: 'building' },
+      H: { x: 620, y: 500, label: '岛屿 B 西站', kind: 'building' },
+    },
+    edges: [
+      { a: 'S', b: 'A', weight: 2, labelX: 130, labelY: 185 },
+      { a: 'A', b: 'B', weight: 3, labelX: 325, labelY: 90 },
+      { a: 'B', b: 'C', weight: 4, labelX: 425, labelY: 290 },
+      { a: 'C', b: 'S', weight: 5, labelX: 175, labelY: 405 },
+      { a: 'S', b: 'B', weight: 7, labelX: 260, labelY: 42, cubic: { c1: { x: 130, y: -10 }, c2: { x: 360, y: 0 } } },
+      { a: 'E', b: 'F', weight: 2, labelX: 705, labelY: 80 },
+      { a: 'F', b: 'G', weight: 3, labelX: 850, labelY: 250 },
+      { a: 'G', b: 'H', weight: 4, labelX: 710, labelY: 470 },
+      { a: 'H', b: 'E', weight: 5, labelX: 610, labelY: 300 },
+      { a: 'E', b: 'G', weight: 6, labelX: 790, labelY: 245, curve: { x: 875, y: 285 } },
+    ],
+  },
+};
+
+function validateDeliveryScenarios() {
+  Object.entries(deliveryScenarios).forEach(([scenarioId, scenario]) => {
+    const nodeIds = new Set(Object.keys(scenario.nodes));
+    const edgeIds = new Set();
+    scenario.edges.forEach((edge, index) => {
+      const id = edgeId(edge.a, edge.b);
+      if (!nodeIds.has(edge.a) || !nodeIds.has(edge.b)) {
+        throw new Error(`${scenarioId} 第 ${index + 1} 条线路引用了不存在的节点`);
+      }
+      if (!Number.isFinite(edge.weight) || edge.weight <= 0) {
+        throw new Error(`${scenarioId} ${edge.a}—${edge.b} 的边权必须是正数`);
+      }
+      if (edgeIds.has(id)) {
+        throw new Error(`${scenarioId} 存在重复线路 ${edge.a}—${edge.b}`);
+      }
+      edgeIds.add(id);
+    });
+  });
+}
+
+validateDeliveryScenarios();
+
+function edgeId(a, b) { return [a, b].sort().join('~'); }
+
+function adjacencyFor(scenario) {
+  const adjacency = Object.fromEntries(Object.keys(scenario.nodes).map((node) => [node, []]));
+  scenario.edges.forEach((edge) => {
+    const id = edgeId(edge.a, edge.b);
+    adjacency[edge.a].push({ ...edge, id, from: edge.a, to: edge.b });
+    adjacency[edge.b].push({ ...edge, id, from: edge.b, to: edge.a });
+  });
+  return adjacency;
+}
+
+function createDisjointSet(nodes) {
+  const parent = Object.fromEntries(nodes.map((node) => [node, node]));
+  const find = (node) => parent[node] === node ? node : (parent[node] = find(parent[node]));
+  const union = (a, b) => {
+    const rootA = find(a);
+    const rootB = find(b);
+    if (rootA === rootB) return false;
+    parent[rootA] = rootB;
+    return true;
+  };
+  return { find, union };
+}
+
+function nodesForEdges(scenario, edgeIds) {
+  const nodes = new Set();
+  scenario.edges.forEach((edge) => {
+    if (edgeIds.has(edgeId(edge.a, edge.b))) {
+      nodes.add(edge.a);
+      nodes.add(edge.b);
+    }
+  });
+  return nodes;
+}
+
+function componentCountFor(scenario, dsu) {
+  return new Set(Object.keys(scenario.nodes).map((node) => dsu.find(node))).size;
+}
+
+function mstStepsFor(scenario) {
+  const sortedEdges = scenario.edges.map((edge) => ({ ...edge, id: edgeId(edge.a, edge.b) })).sort((a, b) => a.weight - b.weight);
+  const dsu = createDisjointSet(Object.keys(scenario.nodes));
+  const accepted = new Set();
+  const rejected = new Set();
+  const processed = new Set();
+  const steps = [];
+  const required = Object.keys(scenario.nodes).length - 1;
+  let totalWeight = 0;
+
+  const snapshot = (line, type, message, values = {}) => {
+    steps.push({
+      line, type, message,
+      currentEdge: values.currentEdge || null,
+      activeEdge: values.currentEdge || null,
+      acceptedEdges: new Set(accepted),
+      rejectedEdges: new Set(rejected),
+      processedEdges: new Set(processed),
+      finalEdges: new Set(values.finalEdges || []),
+      finalNodes: new Set(values.finalNodes || []),
+      currentNodes: new Set(values.currentNodes || []),
+      connectedNodes: nodesForEdges(scenario, accepted),
+      edgeQueue: sortedEdges.map((edge) => ({
+        ...edge,
+        status: accepted.has(edge.id) ? '加入' : rejected.has(edge.id) ? '跳过' : edge.id === values.currentEdge ? '检查中' : '待检查',
+      })),
+      totalWeight,
+      selectedCount: accepted.size,
+      required,
+      componentCount: componentCountFor(scenario, dsu),
+      success: values.success ?? componentCountFor(scenario, dsu) === 1,
+      decision: values.decision || '',
+      reason: values.reason || '',
+    });
+  };
+
+  snapshot('initial', 'initial', `先点击 ${required} 条你认为应该铺设的网线，再看看程序如何避免形成环。`, {
+    decision: '先由你提出一个网络方案',
+    reason: scenario.possible === false ? '这张图故意分成多个网络，先想想程序最后会发现什么。' : '目标是让所有建筑连通，同时让网线总长度最短。',
+  });
+
+  for (const edge of sortedEdges) {
+    processed.add(edge.id);
+    const sameComponent = dsu.find(edge.a) === dsu.find(edge.b);
+    snapshot('consider', 'consider', `按长度排序，程序现在检查 ${scenario.nodes[edge.a].label} — ${scenario.nodes[edge.b].label}。`, {
+      currentEdge: edge.id,
+      currentNodes: [edge.a, edge.b],
+      decision: `检查 ${scenario.nodes[edge.a].label} — ${scenario.nodes[edge.b].label}（${edge.weight} 米）`,
+      reason: `它是剩余候选网线中当前最短的一条。`,
+    });
+    if (sameComponent) {
+      rejected.add(edge.id);
+      snapshot('skip', 'skip', `${scenario.nodes[edge.a].label} — ${scenario.nodes[edge.b].label} 被跳过，因为会形成环。`, {
+        currentEdge: edge.id,
+        currentNodes: [edge.a, edge.b],
+        decision: `跳过这条 ${edge.weight} 米网线`,
+        reason: '两栋建筑已经通过其他网线连通，再加入它只会形成环，不会接入新的建筑。',
+      });
+    } else {
+      accepted.add(edge.id);
+      dsu.union(edge.a, edge.b);
+      totalWeight += edge.weight;
+      snapshot('add', 'add', `${scenario.nodes[edge.a].label} — ${scenario.nodes[edge.b].label} 被加入网络。`, {
+        currentEdge: edge.id,
+        currentNodes: [edge.a, edge.b],
+        decision: `加入这条 ${edge.weight} 米网线`,
+        reason: '两端属于不同网络，加入后能连接更多建筑，而且不会形成环。',
+      });
+      if (accepted.size === required && componentCountFor(scenario, dsu) === 1) break;
+    }
+  }
+
+  const finalEdges = new Set(accepted);
+  const success = componentCountFor(scenario, dsu) === 1;
+  snapshot('complete', success ? 'complete' : 'impossible', success
+    ? `所有建筑已经连通，最小生成树总长度为 ${totalWeight} 米。`
+    : `候选网线检查完毕，但图中仍有 ${componentCountFor(scenario, dsu)} 个互不连通的网络。`, {
+    finalEdges,
+    currentNodes: [...nodesForEdges(scenario, finalEdges)],
+    finalNodes: [...nodesForEdges(scenario, finalEdges)],
+    success,
+    decision: success ? `完成：${accepted.size} 条网线连接全部建筑` : `无法完成：仍有 ${componentCountFor(scenario, dsu)} 个网络`,
+    reason: success ? '已选中建筑数减一条边，且每次都跳过了会形成环的网线。' : '所有候选网线都检查过了，但不同网络之间没有任何可用连接。',
+  });
+  return steps;
+}
+
+function deliveryPathGeometry(edge, scenario) {
+  const from = scenario.nodes[edge.a];
+  const to = scenario.nodes[edge.b];
+  if (edge.cubic) {
+    return `M ${from.x} ${from.y} C ${edge.cubic.c1.x} ${edge.cubic.c1.y}, ${edge.cubic.c2.x} ${edge.cubic.c2.y}, ${to.x} ${to.y}`;
+  }
+  return edge.curve
+    ? `M ${from.x} ${from.y} Q ${edge.curve.x} ${edge.curve.y} ${to.x} ${to.y}`
+    : `M ${from.x} ${from.y} L ${to.x} ${to.y}`;
+}
+
+function renderDeliveryMap(step) {
+  const scenario = deliveryScenarios[state.mazeKey];
+  const board = $('#delivery-board');
+  const visibleEdges = state.mazePhase === 'shortest' ? step.finalEdges : step.acceptedEdges;
+  board.innerHTML = `<g class="delivery-roads">${scenario.edges.map((edge) => {
+    const id = edgeId(edge.a, edge.b);
+    const classes = ['delivery-road'];
+    if (state.mazePhase === 'guess' && state.guessEdges.has(id)) classes.push('is-candidate');
+    if (visibleEdges.has(id)) classes.push(state.mazePhase === 'shortest' ? 'is-final' : 'is-candidate');
+    if (step.rejectedEdges.has(id)) classes.push('is-rejected');
+    if (step.activeEdge === id) classes.push('is-active');
+    const labelClasses = ['delivery-road-label'];
+    if (state.mazePhase === 'guess' && state.guessEdges.has(id)) labelClasses.push('is-candidate');
+    if (visibleEdges.has(id)) labelClasses.push(state.mazePhase === 'shortest' ? 'is-final' : 'is-candidate');
+    if (step.rejectedEdges.has(id)) labelClasses.push('is-rejected');
+    if (step.activeEdge === id) labelClasses.push('is-active');
+    const labelX = edge.labelX;
+    const labelY = edge.labelY;
+    return `<path class="${classes.join(' ')}" data-edge-id="${id}" d="${deliveryPathGeometry(edge, scenario)}" />
+      <g class="${labelClasses.join(' ')}" data-edge-id="${id}" transform="translate(${labelX} ${labelY})" aria-label="${edge.a} 到 ${edge.b}，${edge.weight} 米"><rect x="-36" y="-19" width="72" height="38" rx="8"></rect><text class="delivery-road-label-edge" text-anchor="middle" y="-3">${edge.a}—${edge.b}</text><text class="delivery-road-label-weight" text-anchor="middle" y="13">${edge.weight} 米</text></g>`;
+  }).join('')}</g><g class="delivery-nodes">${Object.entries(scenario.nodes).map(([key, node]) => {
+    const classes = ['delivery-node'];
+    if (node.kind === 'start') classes.push('is-start');
+    if (node.kind === 'building') classes.push('is-building');
+    if (step.connectedNodes.has(key)) classes.push('is-settled');
+    if (step.currentNodes.has(key)) classes.push('is-current');
+    if (step.finalNodes.has(key)) classes.push('is-final');
+    const shortLabel = node.kind === 'start' ? 'S' : key;
+    return `<g class="${classes.join(' ')}" data-node-id="${key}" transform="translate(${node.x} ${node.y})"><circle r="23"></circle><text class="delivery-node-short" text-anchor="middle" y="6">${shortLabel}</text><text class="delivery-node-label" text-anchor="middle" y="43">${node.label}</text></g>`;
+  }).join('')}</g>`;
+}
+
+function renderMazePresets() {
+  const container = $('#maze-presets');
+  container.innerHTML = Object.entries(deliveryScenarios).map(([key, item], index) => `<button class="preset-button maze-preset${key === state.mazeKey ? ' is-selected' : ''}" data-maze="${key}"><span class="preset-number">${String.fromCharCode(65 + index)}</span><span><strong>${item.label}</strong><small>${item.subtitle}</small></span></button>`).join('');
+  container.querySelectorAll('.maze-preset').forEach((button) => {
+    button.addEventListener('click', () => {
+      state.mazeKey = button.dataset.maze;
+      stopPlayback();
+      rebuildMazeState();
+      renderMazePresets();
+      renderDFS();
+    });
+  });
+}
+
+function rebuildMazeState() {
+  const scenario = deliveryScenarios[state.mazeKey];
+  state.dfsSteps = mstStepsFor(scenario);
+  state.routeData = { sortedEdges: scenario.edges.map((edge) => ({ ...edge, id: edgeId(edge.a, edge.b) })).sort((a, b) => a.weight - b.weight), required: Object.keys(scenario.nodes).length - 1 };
+  state.dfsIndex = 0;
+  state.routeIndex = 0;
+  state.mazePhase = 'guess';
+  state.guessEdges = new Set();
+  state.codePhase.dfs = 'kruskal';
+}
+
+function setMazePhase(phase) {
+  state.mazePhase = phase;
+  state.codePhase.dfs = 'kruskal';
+  if (phase === 'guess') state.dfsIndex = 0;
+  if (phase === 'search') state.dfsIndex = Math.min(1, state.dfsSteps.length - 1);
+  if (phase === 'shortest') state.dfsIndex = state.dfsSteps.length - 1;
+  renderDFS();
+}
+
+function renderRouteComparison() {
+  const data = state.routeData;
+  const scenario = deliveryScenarios[state.mazeKey];
+  const comparison = $('#route-comparison');
+  comparison.classList.remove('is-hidden');
+  const guessWeight = scenario.edges.filter((edge) => state.guessEdges.has(edgeId(edge.a, edge.b))).reduce((sum, edge) => sum + edge.weight, 0);
+  const step = state.dfsSteps[state.dfsIndex];
+  const impossibleFinal = step.type === 'impossible' || (state.mazePhase === 'shortest' && !step.success);
+  const phaseText = state.mazePhase === 'guess'
+    ? `请选 ${data.required} 条网线`
+    : state.mazePhase === 'search'
+      ? 'Kruskal 正在按长度检查候选网线'
+      : impossibleFinal ? '程序发现：这张图无法全部连通' : '最小生成树已经完成';
+  $('#route-phase-label').textContent = phaseText;
+  $('#show-dfs').classList.toggle('is-active', state.mazePhase === 'guess');
+  $('#show-routes').classList.toggle('is-active', state.mazePhase === 'search');
+  $('#show-shortest').classList.toggle('is-active', state.mazePhase === 'shortest');
+  $('#show-shortest').textContent = scenario.possible === false ? '揭晓可行性' : '揭晓最小网络';
+  $('#route-comparison-title').textContent = state.mazePhase === 'shortest'
+    ? impossibleFinal ? `只能连成 ${step.componentCount} 个网络` : `程序选中 ${data.required} 条网线`
+    : `已选 ${state.guessEdges.size} / ${data.required} 条`;
+  $('#route-result').textContent = state.mazePhase === 'shortest'
+    ? impossibleFinal ? `无法覆盖全部节点 · 已铺 ${step.totalWeight} 米` : `总长度 ${step.totalWeight} 米`
+    : `你的方案：${guessWeight} 米`;
+  $('#route-list').innerHTML = data.sortedEdges.map((edge, index) => {
+    const id = edge.id;
+    const selected = state.guessEdges.has(id);
+    const accepted = step.acceptedEdges.has(id);
+    const rejected = step.rejectedEdges.has(id);
+    const status = state.mazePhase === 'guess' ? (selected ? '我的选择' : '点击选择') : accepted ? '加入网络' : rejected ? '形成环，跳过' : '待检查';
+    return `<button class="route-card delivery-guess${selected ? ' is-active' : ''}${accepted && state.mazePhase === 'shortest' ? ' is-best' : ''}${rejected ? ' is-rejected' : ''}" data-edge-id="${id}">
+      <span class="route-card-top"><strong>${index + 1}. ${scenario.nodes[edge.a].label}—${scenario.nodes[edge.b].label}</strong><span>${edge.weight} 米</span></span>
+      <span class="route-card-result">${status}</span>
+    </button>`;
+  }).join('');
+}
+
+function renderDFS() {
+  const scenario = deliveryScenarios[state.mazeKey];
+  const step = state.dfsSteps[state.dfsIndex];
+  const impossibleFinal = step.type === 'impossible' || (state.mazePhase === 'shortest' && !step.success);
+  renderDeliveryMap(step);
+  $('#maze-title').textContent = `${scenario.label}：${scenario.subtitle}`;
+  $('#dfs-step-chip').textContent = `${state.dfsIndex + 1} / ${state.dfsSteps.length}`;
+  const currentEdge = scenario.edges.find((edge) => edgeId(edge.a, edge.b) === step.currentEdge);
+  $('#dfs-position').textContent = currentEdge ? `${scenario.nodes[currentEdge.a].label}—${scenario.nodes[currentEdge.b].label}` : '等待选边';
+  $('#dfs-visited').textContent = step.processedEdges.size;
+  $('#dfs-backtracks').textContent = `${step.totalWeight} 米`;
+  $('#dfs-status').textContent = state.mazePhase === 'guess'
+    ? `${state.guessEdges.size} / ${step.required} 条`
+    : impossibleFinal ? `无法连通 · ${step.componentCount} 个网络` : `${step.selectedCount} / ${step.required} 条`;
+  $('#path-legend-label').textContent = impossibleFinal ? '已连接部分' : '最小生成树';
+  $('#dfs-thought').textContent = step.message;
+  $('#delivery-decision').textContent = step.decision || '继续观察当前状态';
+  $('#delivery-reason').textContent = step.reason || step.message;
+  $('#dfs-stack-label').textContent = '按长度排序的候选网线';
+  $('#dfs-stack-count').textContent = `${step.edgeQueue.length} 条`;
+  $('#dfs-stack').innerHTML = step.edgeQueue.slice(0, 8).map((edge) => `<span class="stack-item ${edge.status === '加入' ? 'is-accepted' : edge.status === '跳过' ? 'is-rejected' : ''}">${scenario.nodes[edge.a].label}—${scenario.nodes[edge.b].label} · ${edge.weight} 米 · ${edge.status}</span>`).join('');
+  renderCode($('#dfs-code'), 'dfs', step.line);
+  renderRouteComparison(step);
+  updatePlaybackControls();
+}
+
+function currentSteps() {
+  return state.dfsSteps;
+}
+function currentIndex() {
+  return state.dfsIndex;
+}
+function setCurrentIndex(value) {
+  state.dfsIndex = value;
+}
+
+function updatePlaybackControls() {
+  const steps = currentSteps();
+  const index = currentIndex();
+  $('#previous-step').disabled = !steps.length || index <= 0;
+  $('#next-step').disabled = !steps.length || index >= steps.length - 1;
+  $('#toggle-play').disabled = !steps.length;
+}
+
+function renderActive() { renderDFS(); }
+
+function stepBy(delta) {
+  const steps = currentSteps();
+  const next = Math.max(0, Math.min(steps.length - 1, currentIndex() + delta));
+  setCurrentIndex(next);
+  renderActive();
+  if (next === steps.length - 1 && delta > 0) stopPlayback('演示完成');
+}
+
+function stopPlayback(status = '准备开始') {
+  state.playing = false;
+  if (state.timer) clearInterval(state.timer);
+  state.timer = null;
+  $('#play-icon').textContent = '▶';
+  $('#play-label').textContent = '播放';
+  $('#playback-status').textContent = status;
+}
+
+function startPlayback() {
+  if (currentIndex() >= currentSteps().length - 1) setCurrentIndex(0);
+  state.playing = true;
+  $('#play-icon').textContent = 'Ⅱ';
+  $('#play-label').textContent = '暂停';
+  $('#playback-status').textContent = '正在播放';
+  state.timer = setInterval(() => stepBy(1), state.speed);
+}
+
+$('#previous-step').addEventListener('click', () => stepBy(-1));
+$('#next-step').addEventListener('click', () => stepBy(1));
+$('#toggle-play').addEventListener('click', () => { if (state.playing) stopPlayback(); else startPlayback(); });
+$('#reset-demo').addEventListener('click', () => {
+  stopPlayback();
+  if (state.activeDemo === 'dfs') {
+    state.mazePhase = 'guess';
+    state.codePhase.dfs = 'kruskal';
+  }
+  setCurrentIndex(0);
+  renderActive();
+});
+$('#speed-range').addEventListener('input', (event) => {
+  state.speed = Number(event.target.value);
+  $('#speed-value').textContent = state.speed < 500 ? '快' : state.speed > 950 ? '慢' : '正常';
+  if (state.playing) { stopPlayback(); startPlayback(); }
+});
+
+document.addEventListener('click', (event) => {
+  const infoToggle = event.target.closest('[data-info-toggle]');
+  if (infoToggle) {
+    const info = document.querySelector(`#${infoToggle.dataset.infoToggle}-algorithm-info`);
+    if (info) {
+      const open = info.classList.toggle('is-hidden') === false;
+      infoToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      infoToggle.textContent = open ? '收起说明' : '算法说明';
+    }
+    return;
+  }
+  const routeButton = event.target.closest('.route-button');
+  if (routeButton) {
+    const phase = routeButton.id === 'show-dfs' ? 'guess' : routeButton.id === 'show-routes' ? 'search' : 'shortest';
+    stopPlayback();
+    setMazePhase(phase);
+    return;
+  }
+  const edgeTarget = event.target.closest('[data-edge-id]');
+  if (edgeTarget && state.activeDemo === 'dfs' && state.mazePhase === 'guess') {
+    stopPlayback();
+    const id = edgeTarget.dataset.edgeId;
+    if (state.guessEdges.has(id)) state.guessEdges.delete(id);
+    else if (state.guessEdges.size < state.routeData.required) state.guessEdges.add(id);
+    renderDFS();
+    return;
+  }
+  const open = event.target.closest('[data-code-open]');
+  if (open) {
+    setCodePanelOpen(open.dataset.codeOpen, true);
+    return;
+  }
+  const close = event.target.closest('[data-code-close]');
+  if (close) {
+    setCodePanelOpen(close.dataset.codeClose, false);
+    return;
+  }
+  const tab = event.target.closest('[data-code-tab-demo]');
+  if (tab) {
+    const demo = tab.dataset.codeTabDemo;
+    state.codeMode[demo] = tab.dataset.codeMode;
+    state.codeEditing[demo] = false;
+    renderActive();
+    return;
+  }
+  const toggle = event.target.closest('[data-code-toggle]');
+  if (toggle) {
+    const demo = toggle.dataset.codeToggle;
+    state.codeEditing[demo] = !state.codeEditing[demo];
+    renderActive();
+  }
+  const reset = event.target.closest('[data-code-reset]');
+  if (reset) {
+    const demo = reset.dataset.codeReset;
+    const mode = state.codeMode[demo];
+    const phase = demo === 'dfs' ? state.codePhase.dfs : null;
+    if (phase) state.codeLines[demo][phase][mode] = [...CODE_DEFAULTS[demo][phase][mode]];
+    else state.codeLines[demo][mode] = [...CODE_DEFAULTS[demo][mode]];
+    state.codeEditing[demo] = false;
+    renderActive();
+  }
+});
+
+document.addEventListener('input', (event) => {
+  const line = event.target.closest('[data-code-demo][data-code-line]');
+  if (!line) return;
+  const demo = line.dataset.codeDemo;
+  const mode = state.codeMode[demo];
+  const phase = line.dataset.codePhase;
+  const index = Number(line.dataset.codeLine) - 1;
+  if (demo === 'dfs') state.codeLines[demo][phase][mode][index] = line.innerText.replace(/[\r\n]+/g, '');
+  else state.codeLines[demo][mode][index] = line.innerText.replace(/[\r\n]+/g, '');
+});
+
+document.addEventListener('keydown', (event) => {
+  const demo = state.activeDemo;
+  if (event.key === 'Escape') {
+    if (state.codePanelOpen[demo]) setCodePanelOpen(demo, false);
+    return;
+  }
+
+  if (event.target?.closest?.('button, a, summary, input, textarea, select, [contenteditable="true"]')) return;
+  // Reading the story should retain normal page-scrolling keys.
+  const activeView = document.querySelector('.demo-view.is-active');
+  const viewRect = activeView?.getBoundingClientRect();
+  if (!viewRect || viewRect.top >= window.innerHeight * 0.75 || viewRect.bottom <= window.innerHeight * 0.25) return;
+
+  if (event.key === 'ArrowLeft') {
+    event.preventDefault();
+    stepBy(-1);
+  } else if (event.key === 'ArrowRight') {
+    event.preventDefault();
+    stepBy(1);
+  } else if (event.key === ' ') {
+    event.preventDefault();
+    if (state.playing) stopPlayback();
+    else startPlayback();
+  } else if (event.key.toLowerCase() === 'r') {
+    event.preventDefault();
+    stopPlayback();
+    if (state.activeDemo === 'dfs') {
+      state.mazePhase = 'guess';
+      state.codePhase.dfs = 'kruskal';
+    }
+    setCurrentIndex(0);
+    renderActive();
+  }
+});
+
+rebuildMazeState();
+renderMazePresets();
+renderDFS();
+
+const revealItems = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12 });
+  revealItems.forEach((item) => revealObserver.observe(item));
+} else {
+  revealItems.forEach((item) => item.classList.add('is-visible'));
+}
+
+</script>
+<script>
+'use strict';
+
+(() => {
+  const $ = (selector) => document.querySelector(selector);
+  function animatePanel(panel) {
+    panel.classList.remove('is-changing');
+    void panel.offsetWidth;
+    panel.classList.add('is-changing');
+  }
+  const growthStages = [
+    ['先写出一个能运行的程序。', '从输入输出、条件和循环开始。把自己的解题方法写成代码，让它正确运行，就是学习编程的第一步。'],
+    ['CSP-J：检验入门能力。', '继续学习数组、字符串、排序、模拟与基础搜索。通过笔试与上机形式检验知识和程序实现，用结果反馈下一步训练。'],
+    ['CSP-S：挑战更深入的算法。', '面对更复杂的数据与关系，练习图、贪心和动态规划等方法。这里积累的算法能力，与后续 NOIP 和信奥训练持续衔接。'],
+    ['NOIP：在联赛中检验方法。', '把读题、建模、算法设计和调试放到真实竞赛环境中。正式参与资格和名额按当年方案及本省规定确定。'],
+    ['省队选拔与 NOI：全国舞台。', '依据本省选拔办法争取省队资格，在 NOI 全国赛面对更高水平的算法挑战。每一次进阶，都需要持续训练和符合具体规则。'],
+    ['国家集训与 IOI：走向国际。', '全国赛优秀选手进入国家集训与后续选拔，最终优秀选手代表中国参加 IOI。例：NOI 2026 金牌前 50 名进入集训队，从中选拔 4 人参加 IOI 2027。']
+  ];
+  let growthStep = 0;
+  function setGrowthStep(index) {
+    growthStep = index;
+    $('#growth-level').textContent = `第 ${index + 1} 站`;
+    $('#growth-title').textContent = growthStages[index][0];
+    $('#growth-text').textContent = growthStages[index][1];
+    $('#growth-next').textContent = index === 5 ? '看看今年的真实成果 ↓' : '看看下一阶段 →';
+    $('#growth-detail').setAttribute('aria-labelledby', `growth-tab-${index}`);
+    document.querySelectorAll('[data-growth-step]').forEach((button, i) => {
+      button.classList.toggle('is-active', i === index);
+      button.classList.toggle('is-passed', i < index);
+      button.setAttribute('aria-selected', String(i === index));
+      button.tabIndex = i === index ? 0 : -1;
+    });
+    animatePanel($('#growth-detail'));
+  }
+  document.querySelectorAll('[data-growth-step]').forEach((button) => button.addEventListener('click', () => setGrowthStep(Number(button.dataset.growthStep))));
+  $('#growth-next').addEventListener('click', () => {
+    if (growthStep < 5) setGrowthStep(growthStep + 1);
+    else $('#real-achievements').scrollIntoView({behavior: scrollBehavior(), block: 'start'});
+  });
+  // Keyboard movement within the two tab groups, without advancing algorithm playback.
+  document.querySelectorAll('.growth-track').forEach((group) => {
+    group.addEventListener('keydown', (event) => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      const buttons = [...group.querySelectorAll('[role="tab"]')];
+      const current = buttons.indexOf(document.activeElement);
+      if (current < 0) return;
+      event.preventDefault();
+      const index = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length - 1 : (current + (event.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length;
+      buttons[index].click();
+      buttons[index].focus();
+    });
+  });
+
+  let judgeStep = -1;
+  const judgeStates = [
+    ['wrong', '结果错误', '漏掉一栋建筑，方案不满足“全部连通”。'],
+    ['slow', '超过时间限制', '逐一尝试太多组合，数据一大就跑不动。'],
+    ['accepted', '通过测试', '有明确选择规则，结果正确且满足资源限制。']
+  ];
+  $('#judge-next').addEventListener('click', () => {
+    judgeStep = (judgeStep + 1) % judgeStates.length;
+    const [kind, title, explanation] = judgeStates[judgeStep];
+    $('#judge-result').className = `judge-result ${kind}`;
+    $('#judge-result').innerHTML = `<strong>${title}</strong><p>${explanation}</p>`;
+    $('#judge-next').textContent = judgeStep === 2 ? '重新比较方案' : '看看下一份方案';
+    animatePanel($('#judge-result'));
+  });
+
+  const motionButton = $('#motion-toggle');
+  const syncHeroAnimation = createHeroNetwork();
+  function scrollBehavior() {
+    return document.body.classList.contains('motion-paused') || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  }
+  motionButton.addEventListener('click', () => {
+    const paused = document.body.classList.toggle('motion-paused');
+    motionButton.textContent = `动态效果：${paused ? '关' : '开'}`;
+    motionButton.setAttribute('aria-pressed', String(paused));
+    syncHeroAnimation();
+  });
+
+  // Decorative network in the opening section.
+  // Stop drawing offscreen or in a hidden tab, and respect both motion controls.
+  function createHeroNetwork() {
+    const canvas = $('#hero-network');
+    const hero = $('#mainline-hero');
+    const ctx = canvas?.getContext('2d');
+    if (!ctx) return () => {};
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const points = Array.from({length: 26}, (_, i) => ({
+      x: ((i * 37 + 9) % 101) / 101,
+      y: ((i * 53 + 17) % 103) / 103,
+      phase: i * 1.7
+    }));
+    let width = 1, height = 1, frame = 0, lastTime = 0, elapsed = 0;
+    let visible = true;
+
+    function draw(time) {
+      ctx.clearRect(0, 0, width, height);
+      const positions = points.map(p => ({
+        x: p.x * width + Math.sin(time * .22 + p.phase) * 24,
+        y: p.y * height + Math.cos(time * .18 + p.phase) * 20
+      }));
+      const range = Math.min(240, Math.max(140, width * .22));
+      positions.forEach((a, i) => {
+        let neighbours = 0;
+        for (let j = i + 1; j < positions.length && neighbours < 3; j++) {
+          const b = positions[j];
+          const distance = Math.hypot(a.x - b.x, a.y - b.y);
+          if (distance > range) continue;
+          neighbours++;
+          ctx.strokeStyle = `rgba(103,232,249,${.06 + .14 * (1 - distance / range)})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          if ((i + j) % 3 !== 0) continue;
+          const progress = (time * .24 + i * .17 + j * .07) % 1;
+          ctx.fillStyle = '#8aefff';
+          ctx.shadowColor = '#67e8f9'; ctx.shadowBlur = 9;
+          ctx.beginPath();
+          ctx.arc(a.x + (b.x - a.x) * progress, a.y + (b.y - a.y) * progress, 2.2, 0, Math.PI * 2);
+          ctx.fill(); ctx.shadowBlur = 0;
+        }
+        ctx.fillStyle = i % 4 === 0 ? '#b5a4ff' : '#67e8f9';
+        ctx.globalAlpha = .45 + Math.sin(time * .8 + i) * .15;
+        ctx.beginPath(); ctx.arc(a.x, a.y, i % 4 === 0 ? 3 : 2, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 1;
+      });
+    }
+
+    function tick(now) {
+      if (!lastTime) lastTime = now;
+      const delta = now - lastTime;
+      if (delta >= 1000 / 30) {
+        elapsed += Math.min(delta, 100) / 1000;
+        lastTime = now;
+        draw(elapsed);
+      }
+      frame = requestAnimationFrame(tick);
+    }
+
+    function sync() {
+      cancelAnimationFrame(frame);
+      frame = 0; lastTime = 0;
+      const paused = reducedMotion.matches || document.body.classList.contains('motion-paused');
+      if (visible && !document.hidden && !paused) frame = requestAnimationFrame(tick);
+      else draw(elapsed);
+    }
+
+    function resize() {
+      width = hero.clientWidth; height = hero.clientHeight;
+      const scale = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * scale); canvas.height = Math.round(height * scale);
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      draw(elapsed);
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(hero);
+    else window.addEventListener('resize', resize, {passive: true});
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => {
+        visible = entries[0].isIntersecting;
+        sync();
+      }).observe(hero);
+    }
+    document.addEventListener('visibilitychange', sync);
+    reducedMotion.addEventListener('change', sync);
+    resize(); sync();
+    return sync;
+  }
+
+  const mainlineReturn = $('#return-mainline');
+  function updateReturnDestination() {
+    const view = $('.demo-view.is-active');
+    const rect = view?.getBoundingClientRect();
+    const inExperiment = rect && rect.top < window.innerHeight * .65 && rect.bottom > window.innerHeight * .35;
+    const target = inExperiment ? '#school-achievements' : '#mainline-top';
+    const label = inExperiment ? '学生成果展示' : '回到主线开头';
+    mainlineReturn.href = target;
+    mainlineReturn.setAttribute('aria-label', label);
+    mainlineReturn.querySelector('span').textContent = label;
+  }
+  let scrollScheduled = false;
+  window.addEventListener('scroll', () => {
+    if (scrollScheduled) return;
+    scrollScheduled = true;
+    requestAnimationFrame(() => { updateReturnDestination(); scrollScheduled = false; });
+  }, {passive: true});
+  mainlineReturn.addEventListener('click', () => {
+    // Pause any running algorithm before returning to the explanation.
+    if ($('#play-label').textContent === '暂停') $('#toggle-play').click();
+  });
+  updateReturnDestination();
+
+  if ('IntersectionObserver' in window) {
+    const navigation = [...document.querySelectorAll('.story-nav a')];
+    const sectionObserver = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting).sort((a,b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (!visible) return;
+      navigation.forEach((link) => {
+        const active = link.hash === `#${visible.target.id}`;
+        link.classList.toggle('is-current', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }, {rootMargin: '-10% 0px -60% 0px', threshold: 0});
+    navigation.forEach((link) => { const section = document.querySelector(link.hash); if (section) sectionObserver.observe(section); });
+  }
+
+})();
+
+</script>
   </body>
 </html>
