@@ -2,7 +2,7 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="project-revision" content="ht2-public-v4-20261212" />
+    <meta name="project-revision" content="ht2-public-v4-20261212-photos" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#07131f" />
     <title>西安市航天二中｜信息学课程展示</title>
@@ -781,6 +781,8 @@ html { overflow-x: clip; }
 .public-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px}
 .public-results h3{margin:0;font-size:clamp(24px,2.2vw,35px);color:#fcf1de}
 
+
+.paper-turn img{position:static;width:100%;height:100%;transform:none;object-position:50% 23%}
 </style>
   </head>
   <body>
@@ -793,10 +795,7 @@ html { overflow-x: clip; }
       <main class="mainline" aria-label="信息学课程展示主线">
         <section class="class-cover" id="mainline-hero" aria-labelledby="cover-title">
   <div class="cover-copy"><div class="cover-school">西安市航天二中</div><h1 id="cover-title">信息学<br>课程展示</h1><p>从读懂一道题，到写出自己的解法</p></div>
-  <div class="cover-route" aria-label="课程三步">
-  <p class="cover-school">信息学课堂</p>
-  <ol><li><span>01</span><strong>读懂题目</strong></li><li><span>02</span><strong>写出解法</strong></li><li><span>03</span><strong>用样例验证</strong></li></ol>
-</div>
+  <figure class="cover-shot"><img src="./assets/course-v4/class-group.webp" alt="航天二中学生在主席台领奖的合影" decoding="async" ><figcaption>航天二中 · 学生领奖合影</figcaption></figure>
 </section>
 
         <nav class="story-nav" aria-label="主线导航">
@@ -914,9 +913,9 @@ html { overflow-x: clip; }
               <article><span class="level-tag">能力收获</span><h3>解题时会用到的能力</h3><p class="skill-list"><b>逻辑</b><b>抽象</b><b>建模</b><b>调试</b><b>优化</b><b>创造</b></p></article>
             </div>
           </div>
-<section class="work-examples" aria-labelledby="work-heading"><div class="work-heading"><p class="hero-kicker">课堂实录</p><h3 id="work-heading">学生优秀笔记与作业</h3></div><div class="work-part"><div class="work-heading"><p class="hero-kicker">01 / 解题笔记</p><h4>先把题想清楚</h4></div><div class="work-pair"><article class="public-work-example"><h5>解题笔记｜扑克牌</h5><p>相同的牌排在一起。排完序，只要比较相邻两张，就能统计不同的牌。</p></article><article class="public-work-example"><h5>解题笔记｜乘方</h5><p>把乘方拆成一次次相乘。每次更新结果后检查是否超过题目的上限。</p></article></div></div><div class="work-part"><div class="work-heading"><p class="hero-kicker">02 / 优秀作业</p><h4>把思路写成程序</h4></div><div class="work-pair"><article class="public-work-example"><h5>优秀作业｜提取字符串中的数字</h5><p>遍历字符串，遇到数字就留下。再按题目要求排序和输出。</p></article><article class="public-work-example"><h5>优秀作业｜完整题解</h5><p>同一份作业分写题意、样例、方法和代码，便于复查思路和实现是否一致。</p></article></div></div><div class="work-part"><div class="work-heading"><p class="hero-kicker">03 / 订正与复盘</p><h4>写完以后，再回头检查</h4></div><div class="work-pair"><article class="public-work-example"><h5>订正笔记｜给代码做标注</h5><p>把容易混淆的语句和需要复查的条件分别标出来。</p></article><article class="public-work-example"><h5>课后复盘｜写下方法总结</h5><p>除了程序，还记录这道题用了什么方法，方便下次迁移到类似问题。</p></article></div></div><section class="training-record" aria-labelledby="training-title">
+<section class="work-examples" aria-labelledby="work-heading"><div class="work-heading"><p class="hero-kicker">课堂实录</p><h3 id="work-heading">学生优秀笔记与作业</h3></div><figure class="classroom-strip"><img src="./assets/course-v4/computer-lab.webp" alt="信息学课堂：学生在机房上机练习" decoding="async" loading="lazy"><figcaption><strong>日常上机练习</strong><span>把纸上的想法写成程序，再拿样例跑一遍。</span></figcaption></figure><div class="work-part"><div class="work-heading"><p class="hero-kicker">01 / 解题笔记</p><h4>先把题想清楚</h4></div><div class="work-pair"><figure><div class="paper-window paper-a"><img src="./assets/course-v4/work-3.webp" alt="「扑克牌」：拆解解法" decoding="async" loading="lazy"></div><figcaption><strong>「扑克牌」：拆解解法</strong><span>看红笔圈出的关键：排序后，相同的牌会排在一起。</span></figcaption></figure><figure><div class="paper-window paper-turn"><img src="./assets/course-v4/work-6.webp" alt="「乘方」：留意边界" decoding="async" loading="lazy"></div><figcaption><strong>「乘方」：留意边界</strong><span>看学生怎样写出“何时停止计算”，再用代码表达条件。</span></figcaption></figure></div></div><div class="work-part"><div class="work-heading"><p class="hero-kicker">02 / 优秀作业</p><h4>把思路写成程序</h4></div><div class="work-pair"><figure><div class="paper-window paper-b"><img src="./assets/course-v4/work-4.webp" alt="字符串中的数字" decoding="async" loading="lazy"></div><figcaption><strong>字符串中的数字</strong><span>同一页能看到题意、样例、解法和 C++，适合讲从文字到代码的过程。</span></figcaption></figure><figure><div class="paper-window paper-full"><img src="./assets/course-v4/work-1.webp" alt="一份完整的手写题解" decoding="async" loading="lazy"></div><figcaption><strong>一份完整的手写题解</strong><span>题意、解题步骤、代码分区记录。投屏时先看思路，不逐行念代码。</span></figcaption></figure></div></div><div class="work-part"><div class="work-heading"><p class="hero-kicker">03 / 订正与复盘</p><h4>写完以后，再回头检查</h4></div><div class="work-pair"><figure><div class="paper-window paper-c"><img src="./assets/course-v4/work-5.webp" alt="用不同颜色标记代码" decoding="async" loading="lazy"></div><figcaption><strong>用不同颜色标记代码</strong><span>把容易混淆的语句和要回头看的地方标出来。</span></figcaption></figure><figure><div class="paper-window paper-d"><img src="./assets/course-v4/work-2.webp" alt="在代码后写方法总结" decoding="async" loading="lazy"></div><figcaption><strong>在代码后写方法总结</strong><span>不止留下程序，也记录下次遇到同类问题该怎么想。</span></figcaption></figure></div></div><section class="training-record" aria-labelledby="training-title">
   <header><p class="hero-kicker">阶段练习</p><h4 id="training-title">校内测试赛记录</h4></header>
-  <p class="public-record">2026 年 7–8 月，科创班安排了多场校内测试。学生在规定时间内完成程序，再回到课堂复盘解法和易错点。</p>
+  <figure><img src="./assets/course-v4/training-record.webp" alt="航天二中科创班校内测试赛记录，2026年7月至8月" decoding="async" loading="lazy"><figcaption>2026 年 7–8 月 · 航天二中科创班</figcaption></figure>
 </section>
 </section>
         </section>
